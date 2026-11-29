@@ -25,6 +25,11 @@ dotenv.config();
 
 /* App Variables */
 const app = express();
+
+// Dashboard (dash.* hosts) and run-specific forms (/f/:token). Mounted first so it
+// can apply its own body limits; every other request passes through unchanged.
+require('./lib').mount(app);
+
 const RECAPTCHA_SECRET_KEY = process.env.RECAPTCHA_SECRET_KEY;
 const CLOUDFLARE_SECRET_KEY = process.env.CLOUDFLARE_SECRET_KEY;
 
