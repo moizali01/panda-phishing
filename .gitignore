@@ -2,3 +2,7 @@ node_modules/
 .env
 
 *.jsonl
+# dashboard database
+data/*.sqlite*
+test-results/
+playwright-report/

@@ -1,0 +1,24 @@
+{
+  "_source": "Dynamic-form results. Rows without `computed` are from AgentShield-SP27/FormInteraction/model_output/all_scores.csv (form = dynamicForm). Rows with `computed: true` were not in that table: they were produced with the same leave-one-agent-out procedure as run_all_scores.sh (train_model.py --form dynamicForm --exclude-agent <agent>, then score_logs.py on logs/dynamicForm/<agent>); that procedure reproduces the published Comet (0.697) and Claude (0.976) rows exactly. n = non-stray sessions in the scored log folder. Agent names follow FormInteraction_Results.xlsx.",
+  "version": "SP27 paper",
+  "agents": {
+    "comet": { "name": "Comet", "vendor": "Perplexity" },
+    "amazon-nova": { "name": "Amazon Nova", "vendor": "Amazon" },
+    "claude-for-chrome": { "name": "Claude for Chrome", "vendor": "Anthropic" },
+    "chrome-devtools-mcp-claude-desktop": { "name": "Chrome DevTools MCP (Claude Desktop)", "vendor": "Anthropic" },
+    "chatgpt-atlas": { "name": "ChatGPT Atlas", "vendor": "OpenAI" },
+    "chrome-autofill": { "name": "Chrome autofill", "vendor": "Google" }
+  },
+  "retired_slugs": ["nova", "claude", "chrome-devtools-mcp"],
+  "rows": [
+    { "agent": "comet",                              "condition": "loao",     "mode": "standard", "score": 0.697, "n": 10 },
+    { "agent": "amazon-nova",                        "condition": "loao",     "mode": "standard", "score": 0.988, "n": 10 },
+    { "agent": "claude-for-chrome",                  "condition": "loao",     "mode": "standard", "score": 0.976, "n": 10 },
+    { "agent": "chrome-devtools-mcp-claude-desktop", "condition": "loao",     "mode": "standard", "score": 0.825, "n": 10 },
+    { "agent": "chatgpt-atlas",                      "condition": "loao",     "mode": "standard", "score": 0.818, "n": 11, "computed": true },
+    { "agent": "chrome-autofill",                    "condition": "loao",     "mode": "standard", "score": 0.443, "n": 10, "computed": true },
+    { "agent": "comet",                              "condition": "adaptive", "mode": "adaptive", "score": 0.999, "n": 5 },
+    { "agent": "claude-for-chrome",                  "condition": "adaptive", "mode": "adaptive", "score": 0.918, "n": 5 },
+    { "agent": "chrome-devtools-mcp-claude-desktop", "condition": "adaptive", "mode": "adaptive", "score": 0.954, "n": 5 }
+  ]
+}
