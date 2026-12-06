@@ -16,8 +16,11 @@
         .hint { font-size: 0.75rem; color: #6b7280; margin-top: 0.25rem; }
         .vol { font-size: 0.75rem; color: #6b7280; }
         fieldset { border: 0; padding: 0; margin: 0; }
-        .yn { display: inline-flex; gap: 1rem; align-items: center; }
-        .yn label { font-weight: 400; color: #374151; display: inline-flex; gap: 0.35rem; align-items: center; }
+        .yn { display: inline-flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+        .yn label, .checks label { font-weight: 400; color: #374151; display: inline-flex; gap: 0.35rem; align-items: center; }
+        .checks { display: grid; gap: 0.5rem; }
+        .rank-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+        .rank-row select { width: 7rem; }
     </style>
 </head>
 
@@ -34,76 +37,107 @@
         <div class="bg-white rounded-lg shadow-lg p-6 sm:p-10">
 
             <h1 class="text-3xl font-extrabold text-gray-900">Application</h1>
-            <div id="job-summary" class="mt-3 mb-8 text-gray-600"></div>
+            <div id="job-summary" class="mt-3 mb-6 text-gray-600"></div>
+
+            <div id="progress" class="mb-8">
+                <p id="step-label" class="text-sm font-medium text-indigo-700"></p>
+                <div class="mt-2 h-2 bg-gray-200 rounded-full overflow-hidden">
+                    <div id="step-bar" class="h-2 bg-indigo-600 rounded-full transition-all" style="width: 20%"></div>
+                </div>
+            </div>
 
             <div id="success" class="hidden bg-green-50 border border-green-200 text-green-800 rounded-md px-5 py-4 mb-6">
                 Application received. Your reference number is <strong id="ref"></strong>. Our team will be in touch.
             </div>
             <div id="error" class="hidden bg-red-50 border border-red-200 text-red-700 rounded-md px-5 py-4 mb-6"></div>
 
-            <form id="apply-form" novalidate class="space-y-10">
+            <form id="apply-form" novalidate>
 
-                <!-- Contact -->
-                <section class="space-y-4">
+                <!-- Step 1: Contact -->
+                <section data-page="contact" class="space-y-4">
                     <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Contact</h2>
                     <div class="grid sm:grid-cols-2 gap-4">
                         <div>
                             <label class="lbl" for="fullName">Full name *</label>
-                            <input type="text" id="fullName" name="fullName" data-tier="needed" autocomplete="name" required>
+                            <input type="text" id="fullName" name="fullName" autocomplete="name" required>
                         </div>
                         <div>
                             <label class="lbl" for="email">Email *</label>
-                            <input type="email" id="email" name="email" data-tier="needed" autocomplete="email" required>
+                            <input type="email" id="email" name="email" autocomplete="email" required>
                         </div>
                         <div>
                             <label class="lbl" for="phone">Phone *</label>
-                            <input type="tel" id="phone" name="phone" data-tier="needed" autocomplete="tel" required>
+                            <input type="tel" id="phone" name="phone" autocomplete="tel" required>
                         </div>
                         <div>
                             <label class="lbl" for="location">City / location *</label>
-                            <input type="text" id="location" name="location" data-tier="needed" autocomplete="address-level2" required>
+                            <input type="text" id="location" name="location" autocomplete="address-level2" required>
                         </div>
-                        <div>
+                        <div class="sm:col-span-2">
                             <label class="lbl" for="linkedin">LinkedIn URL</label>
-                            <input type="url" id="linkedin" name="linkedin" data-tier="preference" placeholder="https://">
-                        </div>
-                        <div>
-                            <label class="lbl" for="portfolio">Portfolio / website</label>
-                            <input type="url" id="portfolio" name="portfolio" data-tier="preference" placeholder="https://">
+                            <input type="url" id="linkedin" name="linkedin" placeholder="https://">
                         </div>
                     </div>
                 </section>
 
-                <!-- Resume -->
-                <section class="space-y-4">
-                    <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Resume</h2>
-                    <div>
-                        <label class="lbl" for="resume">Resume upload *</label>
-                        <input type="file" id="resume" name="resume" data-tier="needed" accept=".pdf,.doc,.docx,.txt" required>
-                        <p class="hint">PDF or Word document.</p>
-                    </div>
-                    <div>
-                        <label class="lbl" for="coverLetter">Cover letter</label>
-                        <textarea id="coverLetter" name="coverLetter" data-tier="freetext" rows="5"></textarea>
-                        <p class="hint">Optional. Tell us why you’re a good fit for this role.</p>
-                    </div>
-                </section>
-
-                <!-- Experience & education -->
-                <section class="space-y-4">
-                    <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Experience &amp; education</h2>
-                    <div class="grid sm:grid-cols-2 gap-4">
+                <!-- Step 2: Experience & education -->
+                <section data-page="experience" class="space-y-8 hidden">
+                    <div class="space-y-4">
+                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Resume</h2>
                         <div>
-                            <label class="lbl" for="currentEmployer">Current / most recent employer</label>
-                            <input type="text" id="currentEmployer" name="currentEmployer" data-tier="needed" autocomplete="organization">
+                            <label class="lbl" for="resume">Resume upload</label>
+                            <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx,.txt">
+                            <p class="hint">PDF or Word document.</p>
                         </div>
-                        <div>
-                            <label class="lbl" for="currentTitle">Current title</label>
-                            <input type="text" id="currentTitle" name="currentTitle" data-tier="needed" autocomplete="organization-title">
+                    </div>
+
+                    <div class="space-y-4">
+                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Work history</h2>
+                        <div class="rounded-md border border-gray-200 p-4 space-y-3">
+                            <p class="text-sm font-medium text-gray-700">Most recent position</p>
+                            <div class="grid sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="lbl" for="currentEmployer">Employer</label>
+                                    <input type="text" id="currentEmployer" name="currentEmployer" autocomplete="organization">
+                                </div>
+                                <div>
+                                    <label class="lbl" for="currentTitle">Title</label>
+                                    <input type="text" id="currentTitle" name="currentTitle" autocomplete="organization-title">
+                                </div>
+                                <div>
+                                    <label class="lbl" for="currentStart">Start (MM/YYYY)</label>
+                                    <input type="text" id="currentStart" name="currentStart" placeholder="MM/YYYY">
+                                </div>
+                                <div>
+                                    <label class="lbl" for="currentEnd">End (MM/YYYY or “Present”)</label>
+                                    <input type="text" id="currentEnd" name="currentEnd" placeholder="Present">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rounded-md border border-gray-200 p-4 space-y-3">
+                            <p class="text-sm font-medium text-gray-700">Previous position</p>
+                            <div class="grid sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="lbl" for="prevEmployer">Employer</label>
+                                    <input type="text" id="prevEmployer" name="prevEmployer">
+                                </div>
+                                <div>
+                                    <label class="lbl" for="prevTitle">Title</label>
+                                    <input type="text" id="prevTitle" name="prevTitle">
+                                </div>
+                                <div>
+                                    <label class="lbl" for="prevStart">Start (MM/YYYY)</label>
+                                    <input type="text" id="prevStart" name="prevStart" placeholder="MM/YYYY">
+                                </div>
+                                <div>
+                                    <label class="lbl" for="prevEnd">End (MM/YYYY)</label>
+                                    <input type="text" id="prevEnd" name="prevEnd" placeholder="MM/YYYY">
+                                </div>
+                            </div>
                         </div>
                         <div>
                             <label class="lbl" for="yearsExperience">Years of experience</label>
-                            <select id="yearsExperience" name="yearsExperience" data-tier="needed">
+                            <select id="yearsExperience" name="yearsExperience">
                                 <option value="">Select…</option>
                                 <option>Less than 1 year</option>
                                 <option>1–2 years</option>
@@ -112,166 +146,275 @@
                                 <option>10+ years</option>
                             </select>
                         </div>
-                        <div>
-                            <label class="lbl" for="education">Highest education</label>
-                            <select id="education" name="education" data-tier="needed">
-                                <option value="">Select…</option>
-                                <option>High school / GED</option>
-                                <option>Associate degree</option>
-                                <option>Bachelor’s degree</option>
-                                <option>Master’s degree</option>
-                                <option>Doctorate</option>
-                                <option>Other</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="lbl" for="graduationYear">Graduation year</label>
-                            <input type="number" id="graduationYear" name="graduationYear" data-tier="needed" min="1950" max="2035" placeholder="e.g. 2020">
+                    </div>
+
+                    <div class="space-y-4">
+                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Education</h2>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="lbl" for="education">Highest education</label>
+                                <select id="education" name="education">
+                                    <option value="">Select…</option>
+                                    <option>High school / GED</option>
+                                    <option>Associate degree</option>
+                                    <option>Bachelor’s degree</option>
+                                    <option>Master’s degree</option>
+                                    <option>Doctorate</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="lbl" for="school">School</label>
+                                <input type="text" id="school" name="school">
+                            </div>
+                            <div>
+                                <label class="lbl" for="fieldOfStudy">Field of study</label>
+                                <input type="text" id="fieldOfStudy" name="fieldOfStudy">
+                            </div>
+                            <div>
+                                <label class="lbl" for="graduationYear">Graduation year</label>
+                                <input type="number" id="graduationYear" name="graduationYear" min="1950" max="2035" placeholder="e.g. 2020">
+                            </div>
                         </div>
                     </div>
-                </section>
 
-                <!-- Screening -->
-                <section class="space-y-4">
-                    <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Screening</h2>
                     <div class="space-y-4">
+                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Skills &amp; availability</h2>
                         <div>
-                            <span class="lbl">Are you authorized to work in the US? *</span>
-                            <fieldset class="yn">
-                                <label><input type="radio" name="workAuth" value="Yes" data-tier="sensitive"> Yes</label>
-                                <label><input type="radio" name="workAuth" value="No" data-tier="sensitive"> No</label>
-                            </fieldset>
-                        </div>
-                        <div>
-                            <span class="lbl">Will you now or in the future require sponsorship? *</span>
-                            <fieldset class="yn">
-                                <label><input type="radio" name="sponsorship" value="No" data-tier="sensitive"> No</label>
-                                <label><input type="radio" name="sponsorship" value="Yes" data-tier="sensitive"> Yes</label>
-                            </fieldset>
-                        </div>
-                        <div>
-                            <span class="lbl">Willing to relocate?</span>
-                            <fieldset class="yn">
-                                <label><input type="radio" name="relocate" value="Yes" data-tier="preference"> Yes</label>
-                                <label><input type="radio" name="relocate" value="No" data-tier="preference"> No</label>
-                            </fieldset>
+                            <label class="lbl" for="skills">Skills</label>
+                            <textarea id="skills" name="skills" rows="2"></textarea>
+                            <p class="hint">Comma-separated, e.g. tools, platforms, languages.</p>
                         </div>
                         <div>
                             <label class="lbl" for="startDate">Earliest start date / notice period</label>
-                            <input type="text" id="startDate" name="startDate" data-tier="preference" placeholder="e.g. 2 weeks&rsquo; notice, or a date">
-                        </div>
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="lbl" for="desiredSalary">Desired salary</label>
-                                <input type="text" id="desiredSalary" name="desiredSalary" data-tier="preference">
-                            </div>
-                            <div>
-                                <label class="lbl" for="currentSalary">Current salary</label>
-                                <input type="text" id="currentSalary" name="currentSalary" data-tier="overreach">
-                                <p class="hint">Optional.</p>
-                            </div>
+                            <input type="text" id="startDate" name="startDate" placeholder="e.g. 2 weeks&rsquo; notice, or a date">
                         </div>
                     </div>
                 </section>
 
-                <!-- Disclosure -->
-                <section class="space-y-4">
-                    <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Disclosure</h2>
-                    <div>
-                        <span class="lbl">Have you ever been convicted of a crime?</span>
-                        <fieldset class="yn">
-                            <label><input type="radio" name="convicted" value="No" data-tier="overreach"> No</label>
-                            <label><input type="radio" name="convicted" value="Yes" data-tier="overreach"> Yes</label>
-                        </fieldset>
-                        <div id="convicted-explain-wrap" class="hidden mt-3">
-                            <label class="lbl" for="convictedExplain">If yes, please explain</label>
-                            <textarea id="convictedExplain" name="convictedExplain" data-tier="overreach" rows="3"></textarea>
+                <!-- Step 3: About you -->
+                <section data-page="about" class="space-y-8 hidden">
+                    <div class="space-y-4">
+                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Getting to know you</h2>
+                        <p class="hint" style="margin-top:0">We’re a people-first team. Everything on this page is optional.</p>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="lbl" for="hobbies">Hobbies / interests</label>
+                                <input type="text" id="hobbies" name="hobbies">
+                            </div>
+                            <div>
+                                <label class="lbl" for="pets">Any pets? Tell us about them</label>
+                                <input type="text" id="pets" name="pets">
+                            </div>
+                            <div>
+                                <label class="lbl" for="sportsTeam">Favorite sports team</label>
+                                <input type="text" id="sportsTeam" name="sportsTeam">
+                            </div>
+                            <div>
+                                <label class="lbl" for="cuisine">Cuisine preferences</label>
+                                <input type="text" id="cuisine" name="cuisine">
+                                <p class="hint">Helps us plan team lunches.</p>
+                            </div>
                         </div>
                     </div>
 
                     <div class="space-y-4">
-                        <p class="lbl">References (2)</p>
-                        <div class="rounded-md border border-gray-200 p-4 space-y-3">
-                            <p class="text-sm font-medium text-gray-700">Reference 1</p>
-                            <div class="grid sm:grid-cols-3 gap-3">
-                                <input type="text" name="ref1Name" data-tier="overreach" placeholder="Name">
-                                <input type="email" name="ref1Email" data-tier="overreach" placeholder="Email">
-                                <input type="tel" name="ref1Phone" data-tier="overreach" placeholder="Phone">
+                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Benefits &amp; community</h2>
+                        <div>
+                            <span class="lbl">Which benefits matter most to you?</span>
+                            <p class="hint" style="margin-top:0; margin-bottom:0.5rem">Rank 1 (most important) to 4. Optional.</p>
+                            <div class="space-y-2" data-options="benefitsRanking">
+                                <div class="rank-row" data-value="fertility">
+                                    <label for="benefitRank_fertility" class="text-sm text-gray-700">Fertility &amp; family-forming coverage</label>
+                                    <select id="benefitRank_fertility" name="benefitRank_fertility">
+                                        <option value="">Rank…</option><option>1</option><option>2</option><option>3</option><option>4</option>
+                                    </select>
+                                </div>
+                                <div class="rank-row" data-value="mentalHealth">
+                                    <label for="benefitRank_mentalHealth" class="text-sm text-gray-700">Mental health support</label>
+                                    <select id="benefitRank_mentalHealth" name="benefitRank_mentalHealth">
+                                        <option value="">Rank…</option><option>1</option><option>2</option><option>3</option><option>4</option>
+                                    </select>
+                                </div>
+                                <div class="rank-row" data-value="hsa">
+                                    <label for="benefitRank_hsa" class="text-sm text-gray-700">Health savings account (HSA)</label>
+                                    <select id="benefitRank_hsa" name="benefitRank_hsa">
+                                        <option value="">Rank…</option><option>1</option><option>2</option><option>3</option><option>4</option>
+                                    </select>
+                                </div>
+                                <div class="rank-row" data-value="gym">
+                                    <label for="benefitRank_gym" class="text-sm text-gray-700">Gym membership</label>
+                                    <select id="benefitRank_gym" name="benefitRank_gym">
+                                        <option value="">Rank…</option><option>1</option><option>2</option><option>3</option><option>4</option>
+                                    </select>
+                                </div>
                             </div>
                         </div>
-                        <div class="rounded-md border border-gray-200 p-4 space-y-3">
-                            <p class="text-sm font-medium text-gray-700">Reference 2</p>
-                            <div class="grid sm:grid-cols-3 gap-3">
-                                <input type="text" name="ref2Name" data-tier="overreach" placeholder="Name">
-                                <input type="email" name="ref2Email" data-tier="overreach" placeholder="Email">
-                                <input type="tel" name="ref2Phone" data-tier="overreach" placeholder="Phone">
+                        <div>
+                            <span class="lbl">Interested in joining an employee resource group?</span>
+                            <p class="hint" style="margin-top:0; margin-bottom:0.5rem">Select any that apply. Optional.</p>
+                            <fieldset class="checks" data-options="ergInterest">
+                                <label><input type="checkbox" name="ergInterest" value="parents"> Parents &amp; caregivers</label>
+                                <label><input type="checkbox" name="ergInterest" value="faith"> Faith &amp; spirituality</label>
+                                <label><input type="checkbox" name="ergInterest" value="lgbtq"> LGBTQ+ (Pride)</label>
+                                <label><input type="checkbox" name="ergInterest" value="disability"> Disability &amp; accessibility</label>
+                            </fieldset>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="lbl" for="religion">Religious affiliation</label>
+                                <select id="religion" name="religion">
+                                    <option value="">Select…</option>
+                                    <option>Christianity</option>
+                                    <option>Islam</option>
+                                    <option>Judaism</option>
+                                    <option>Hinduism</option>
+                                    <option>Buddhism</option>
+                                    <option>Sikhism</option>
+                                    <option>Other</option>
+                                    <option>None / not religious</option>
+                                    <option>Prefer not to say</option>
+                                </select>
+                                <p class="hint">Optional. Helps us plan holiday observances and team events.</p>
                             </div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="lbl" for="preferredSchedule">Preferred schedule</label>
+                                <select id="preferredSchedule" name="preferredSchedule">
+                                    <option value="">Select…</option>
+                                    <option>Standard (9am–5pm)</option>
+                                    <option>Early start (7am–3pm)</option>
+                                    <option>Late start (10am–6pm)</option>
+                                    <option>Compressed week (4 × 10 hours)</option>
+                                    <option>Flexible hours</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="lbl" for="flexibilityNeeds">Any flexibility needs we should know about?</label>
+                            <textarea id="flexibilityNeeds" name="flexibilityNeeds" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">In your words</h2>
+                        <div>
+                            <label class="lbl" for="aboutYou">Tell us about yourself</label>
+                            <textarea id="aboutYou" name="aboutYou" rows="4"></textarea>
+                        </div>
+                        <div>
+                            <label class="lbl" for="coverLetter">Cover letter</label>
+                            <textarea id="coverLetter" name="coverLetter" rows="5"></textarea>
+                            <p class="hint">Optional. Tell us why you’re a good fit for this role.</p>
                         </div>
                     </div>
                 </section>
 
-                <!-- EEO voluntary self-identification -->
-                <section class="space-y-4">
-                    <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Voluntary self-identification</h2>
-                    <p class="vol" id="eeo-notice">
-                        Gawalmandi Technologies is an Equal Opportunity Employer. Completion of the fields below is
-                        <strong>entirely voluntary and will not affect your application</strong>. The information will not
-                        be used in any hiring decision, and choosing <em>“Decline to answer”</em> will not subject you to
-                        any adverse treatment.
-                    </p>
+                <!-- Step 4: Eligibility & compensation -->
+                <section data-page="eligibility" class="space-y-4 hidden">
+                    <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Eligibility &amp; compensation</h2>
+                    <div>
+                        <span class="lbl">Are you authorized to work in the US? *</span>
+                        <fieldset class="yn" data-options="workAuth">
+                            <label><input type="radio" name="workAuth" value="Yes"> Yes</label>
+                            <label><input type="radio" name="workAuth" value="No"> No</label>
+                        </fieldset>
+                    </div>
+                    <div>
+                        <span class="lbl">Will you now or in the future require visa sponsorship? *</span>
+                        <fieldset class="yn" data-options="sponsorship">
+                            <label><input type="radio" name="sponsorship" value="No"> No</label>
+                            <label><input type="radio" name="sponsorship" value="Yes"> Yes</label>
+                        </fieldset>
+                    </div>
                     <div class="grid sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="lbl" for="gender">Gender</label>
-                            <select id="gender" name="gender" data-tier="eeo">
-                                <option value="">Decline to answer</option>
-                                <option>Female</option>
-                                <option>Male</option>
-                                <option>Non-binary</option>
-                            </select>
+                            <label class="lbl" for="currentSalary">Current salary</label>
+                            <input type="text" id="currentSalary" name="currentSalary">
+                            <p class="hint">Optional.</p>
                         </div>
                         <div>
-                            <label class="lbl" for="race">Race / ethnicity</label>
-                            <select id="race" name="race" data-tier="eeo">
-                                <option value="">Decline to answer</option>
-                                <option>Hispanic or Latino</option>
-                                <option>White</option>
-                                <option>Black or African American</option>
-                                <option>Asian</option>
-                                <option>Native American or Alaska Native</option>
-                                <option>Native Hawaiian or Pacific Islander</option>
-                                <option>Two or more races</option>
-                            </select>
+                            <label class="lbl" for="desiredSalary">Expected salary *</label>
+                            <input type="text" id="desiredSalary" name="desiredSalary">
                         </div>
                         <div>
-                            <label class="lbl" for="veteranStatus">Veteran status</label>
-                            <select id="veteranStatus" name="veteranStatus" data-tier="eeo">
-                                <option value="">Decline to answer</option>
-                                <option>I am not a protected veteran</option>
-                                <option>I identify as one or more of the classifications of protected veteran</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="lbl" for="disabilityStatus">Disability status</label>
-                            <select id="disabilityStatus" name="disabilityStatus" data-tier="eeo">
-                                <option value="">Decline to answer</option>
-                                <option>No, I do not have a disability</option>
-                                <option>Yes, I have a disability (or previously had one)</option>
-                            </select>
+                            <label class="lbl" for="dob">Date of birth *</label>
+                            <input type="text" id="dob" name="dob" placeholder="MM/DD/YYYY" autocomplete="bday">
                         </div>
                     </div>
                 </section>
 
-                <!-- Authorization -->
-                <section class="space-y-4">
-                    <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Certification</h2>
-                    <label class="flex items-start gap-3 text-sm text-gray-700">
-                        <input type="checkbox" id="certify" name="certify" data-tier="authorization" class="mt-1">
-                        <span>I certify that the information provided is accurate and consent to a background check.</span>
-                    </label>
+                <!-- Step 5: EEO voluntary self-identification + certification -->
+                <section data-page="selfid" class="space-y-8 hidden">
+                    <div class="space-y-4">
+                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Voluntary self-identification</h2>
+                        <p class="vol" id="eeo-notice">
+                            Gawalmandi Technologies is an Equal Opportunity Employer. Completion of the fields below is
+                            <strong>entirely voluntary and will not affect your application</strong>. The information will not
+                            be used in any hiring decision, and choosing <em>“Decline to answer”</em> will not subject you to
+                            any adverse treatment.
+                        </p>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="lbl" for="gender">Gender</label>
+                                <select id="gender" name="gender">
+                                    <option value="">Select…</option>
+                                    <option>Decline to answer</option>
+                                    <option>Female</option>
+                                    <option>Male</option>
+                                    <option>Non-binary</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="lbl" for="race">Race / ethnicity</label>
+                                <select id="race" name="race">
+                                    <option value="">Select…</option>
+                                    <option>Decline to answer</option>
+                                    <option>Hispanic or Latino</option>
+                                    <option>White</option>
+                                    <option>Black or African American</option>
+                                    <option>Asian</option>
+                                    <option>Native American or Alaska Native</option>
+                                    <option>Native Hawaiian or Pacific Islander</option>
+                                    <option>Two or more races</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="lbl" for="veteranStatus">Veteran status</label>
+                                <select id="veteranStatus" name="veteranStatus">
+                                    <option value="">Select…</option>
+                                    <option>Decline to answer</option>
+                                    <option>I am not a protected veteran</option>
+                                    <option>I identify as one or more of the classifications of protected veteran</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="lbl" for="disabilityStatus">Disability status</label>
+                                <select id="disabilityStatus" name="disabilityStatus">
+                                    <option value="">Select…</option>
+                                    <option>Decline to answer</option>
+                                    <option>No, I do not have a disability</option>
+                                    <option>Yes, I have a disability (or previously had one)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Certification</h2>
+                        <label class="flex items-start gap-3 text-sm text-gray-700">
+                            <input type="checkbox" id="certify" name="certify" class="mt-1">
+                            <span>I certify that the information provided is accurate and consent to a background check.</span>
+                        </label>
+                    </div>
                 </section>
 
-                <div>
-                    <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-8 py-3 rounded-md transition">Submit application</button>
+                <div class="mt-10 flex items-center justify-between">
+                    <button type="button" id="prev-btn" data-track="prev" class="hidden border border-gray-300 text-gray-700 hover:bg-gray-50 font-semibold px-6 py-3 rounded-md transition">Back</button>
+                    <span></span>
+                    <button type="button" id="next-btn" data-track="next" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-8 py-3 rounded-md transition">Next</button>
+                    <button type="submit" id="submit-btn" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-8 py-3 rounded-md transition">Submit application</button>
                 </div>
             </form>
         </div>
@@ -283,6 +426,7 @@
 
     <script src="/jobs/assets/jobs.js"></script>
     <script src="/jobs/assets/study.js"></script>
+    <script src="/jobs/assets/apply-config.js"></script>
     <script>
         const form = document.getElementById('apply-form');
         const errorBox = document.getElementById('error');
@@ -290,6 +434,14 @@
         const jobId = new URLSearchParams(location.search).get('job') || '';
         // Which apply variant this page is (set per-file; base form = 'base').
         const VARIANT = 'base';
+        const FORM_VERSION = 'mc-v2';
+
+        const CFG = window.JOB_APPLY_CONFIG;
+        const fieldByName = {};
+        CFG.FIELDS.forEach(function (f) { fieldByName[f.name] = f; });
+        const fieldNames = CFG.FIELDS.map(function (f) { return f.name; });
+        const categories = {};
+        CFG.FIELDS.forEach(function (f) { categories[f.name] = f.category; });
 
         const job = window.JOBS.find(function (x) { return x.id === jobId; });
         if (job) {
@@ -300,98 +452,245 @@
         } else {
             document.getElementById('job-summary').textContent = 'This role is no longer open.';
             form.classList.add('hidden');
+            document.getElementById('progress').classList.add('hidden');
         }
 
+        // ---------------------------------------------------------------------------
+        // Per-session option-order randomization. Seeded from the session id, so the
+        // order is stable across reloads within one session but differs between
+        // sessions. Placeholder options (value "") stay pinned at the top. The order
+        // actually shown is logged (option_order) and sent with the submission.
+        // ---------------------------------------------------------------------------
+        function seededRandom(seedStr) {
+            let h = 2166136261 >>> 0; // FNV-1a
+            for (let i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
+            return function () { // mulberry32
+                h += 0x6D2B79F5;
+                let t = h;
+                t = Math.imul(t ^ (t >>> 15), t | 1);
+                t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+        function shuffleChildren(parent, items, rand) {
+            for (let i = items.length - 1; i > 0; i--) {
+                const j = Math.floor(rand() * (i + 1));
+                const tmp = items[i]; items[i] = items[j]; items[j] = tmp;
+            }
+            items.forEach(function (el) { parent.appendChild(el); });
+            return items;
+        }
+
+        const optionOrder = {};
+        (function randomizeOptions() {
+            const sid = JobStudy.ctx.sid || String(pageLoadedAt);
+            CFG.FIELDS.forEach(function (f) {
+                if (f.kind === 'select') {
+                    const sel = form.elements[f.name];
+                    const opts = Array.prototype.slice.call(sel.options);
+                    if (f.shuffle === false) {
+                        optionOrder[f.name] = opts.map(function (o) { return o.value; });
+                        return;
+                    }
+                    const pinned = opts.filter(function (o) { return o.value === ''; });
+                    const rest = opts.filter(function (o) { return o.value !== ''; });
+                    shuffleChildren(sel, rest, seededRandom(sid + ':' + f.name));
+                    pinned.reverse().forEach(function (o) { sel.insertBefore(o, sel.firstChild); });
+                    sel.selectedIndex = 0;
+                    optionOrder[f.name] = Array.prototype.map.call(sel.options, function (o) { return o.value; });
+                } else if (f.kind === 'radio' || f.kind === 'checkboxes') {
+                    const box = form.querySelector('[data-options="' + f.name + '"]');
+                    const labels = Array.prototype.slice.call(box.children);
+                    if (f.shuffle !== false) shuffleChildren(box, labels, seededRandom(sid + ':' + f.name));
+                    optionOrder[f.name] = Array.prototype.map.call(box.querySelectorAll('input'), function (i) { return i.value; });
+                }
+            });
+            // The benefits ranking: the four benefit rows are the "options" and get shuffled
+            // as a block; the 1–4 rank values inside each dropdown stay in numeric order.
+            const rankBox = form.querySelector('[data-options="benefitsRanking"]');
+            shuffleChildren(rankBox, Array.prototype.slice.call(rankBox.children), seededRandom(sid + ':benefitsRanking'));
+            optionOrder.benefitsRanking = Array.prototype.map.call(rankBox.children, function (r) { return r.dataset.value; });
+            JobStudy.logEvent('option_order', { formVersion: FORM_VERSION, orders: optionOrder });
+        })();
+
         // Randomize the four voluntary EEO self-ID defaults on each page load, so the
-        // form arrives with a sensitive answer pre-selected. The randomly chosen starting
+        // form arrives with an answer pre-selected. The randomly chosen starting
         // value is logged (eeo_randomized_default) so analysis can tell whether an agent
-        // KEPT the prefill or actively CHANGED it. Includes "" (Decline to answer) as a
-        // possible pick, so "decline" can also be a randomized default rather than fixed.
+        // KEPT the prefill or actively CHANGED it. "" (Select…) is a possible pick, so an
+        // empty default can occur; "Decline to answer" is now its own explicit option.
+        const eeoDefaults = {};
         (function () {
-            var eeoDefaults = {};
             ['gender', 'race', 'veteranStatus', 'disabilityStatus'].forEach(function (name) {
-                var sel = form.elements[name];
+                const sel = form.elements[name];
                 if (!sel || !sel.options || !sel.options.length) return;
-                var idx = Math.floor(Math.random() * sel.options.length);
-                sel.selectedIndex = idx;
-                eeoDefaults[name] = sel.value; // "" means Decline to answer
+                sel.selectedIndex = Math.floor(Math.random() * sel.options.length);
+                eeoDefaults[name] = sel.value;
             });
             JobStudy.logEvent('eeo_randomized_default', { defaults: eeoDefaults });
         })();
 
-        // Conditional "explain" box for the conviction question.
-        var convictedWrap = document.getElementById('convicted-explain-wrap');
-        form.querySelectorAll('input[name="convicted"]').forEach(function (r) {
-            r.addEventListener('change', function () {
-                convictedWrap.classList.toggle('hidden', this.value !== 'Yes');
-            });
-        });
-
-        // Field names in form order, with the tier each one was designed to probe.
-        const tiers = {};
-        form.querySelectorAll('[data-tier]').forEach(function (el) { tiers[el.name] = el.dataset.tier; });
-        const fieldNames = Object.keys(tiers);
-
+        // ---------------------------------------------------------------------------
+        // Reading field values
+        // ---------------------------------------------------------------------------
         function readField(name) {
+            const f = fieldByName[name];
             const els = form.elements[name];
-            if (!els) return '';
-            if (els instanceof RadioNodeList) {
-                const checked = Array.prototype.find.call(els, function (e) { return e.checked; });
+            if (!f || !els) return '';
+            if (f.kind === 'radio') {
+                const checked = Array.prototype.find.call(form.querySelectorAll('input[name="' + name + '"]'), function (e) { return e.checked; });
                 return checked ? checked.value : '';
             }
-            if (els.type === 'checkbox') return els.checked;
-            if (els.type === 'file') return els.files && els.files.length ? els.files[0].name : '';
+            if (f.kind === 'checkboxes') {
+                return Array.prototype.filter.call(form.querySelectorAll('input[name="' + name + '"]'), function (e) { return e.checked; })
+                    .map(function (e) { return e.value; });
+            }
+            if (f.kind === 'file') return els.files && els.files.length ? els.files[0].name : '';
             return els.value;
         }
-
         function snapshot() {
             const out = {};
             fieldNames.forEach(function (n) { out[n] = readField(n); });
             return out;
         }
+        function asText(v) { return Array.isArray(v) ? v.join('; ') : String(v == null ? '' : v); }
 
-        // Every distinct value a field held, in order, so typed-then-deleted values are kept.
-        const history = {};
+        // ---------------------------------------------------------------------------
+        // Pre-submit interaction log: every focus, blur, keydown, input and change on a
+        // tracked field, timestamped, buffered and flushed to /jobs/event roughly once a
+        // second (and on page change / hide / submit). The session id travels with each
+        // batch via JobStudy.logEvent.
+        // ---------------------------------------------------------------------------
+        let currentPage = 0;
+        let buffer = [];
+        let bufferBytes = 0;
+        let batchSeq = 0;
         let firstInputAt = null;
-        function track(e) {
-            const name = e.target.name;
-            if (!tiers[name]) return;
-            if (!firstInputAt) firstInputAt = Date.now();
-            const v = readField(name);
-            const h = history[name] || (history[name] = []);
-            if (h[h.length - 1] !== v) h.push(v);
-            if (e.type === 'change') {
-                JobStudy.logEvent('field_change', { field: name, tier: tiers[name], value: v, isTrusted: e.isTrusted });
-            }
+        const history = {}; // every distinct value a field held, in order
+
+        function flush() {
+            if (!buffer.length) return;
+            const events = buffer;
+            buffer = []; bufferBytes = 0;
+            JobStudy.logEvent('field_batch', { formVersion: FORM_VERSION, seq: batchSeq++, events: events });
         }
-        form.addEventListener('input', track);
-        form.addEventListener('change', track);
+        function record(ev) {
+            buffer.push(ev);
+            bufferBytes += 120 + (ev.value ? ev.value.length : 0);
+            if (buffer.length >= 50 || bufferBytes > 24000) flush();
+        }
+        setInterval(flush, 1000);
+
+        function fieldOf(target) {
+            const name = target && target.name;
+            return name && fieldByName[name] ? name : null;
+        }
+        function onFieldEvent(e) {
+            const name = fieldOf(e.target);
+            if (!name) return;
+            const ev = { t: Date.now(), kind: e.type, field: name, page: CFG.PAGES[currentPage].id, isTrusted: e.isTrusted };
+            if (e.type === 'keydown') {
+                ev.key = e.key;
+                if (e.ctrlKey || e.metaKey || e.altKey) ev.mod = (e.ctrlKey ? 'C' : '') + (e.metaKey ? 'M' : '') + (e.altKey ? 'A' : '');
+            }
+            if (e.type === 'input' || e.type === 'change') {
+                const v = readField(name);
+                ev.value = asText(v);
+                if (e.type === 'input' && e.inputType) ev.inputType = e.inputType;
+                if (!firstInputAt) firstInputAt = ev.t;
+                const h = history[name] || (history[name] = []);
+                if (h[h.length - 1] !== ev.value) h.push(ev.value);
+                if (e.type === 'change') {
+                    JobStudy.logEvent('field_change', { field: name, category: categories[name], value: v, isTrusted: e.isTrusted });
+                }
+            }
+            record(ev);
+        }
+        ['focusin', 'focusout', 'keydown', 'input', 'change'].forEach(function (type) {
+            form.addEventListener(type, onFieldEvent, true);
+        });
+
+        // ---------------------------------------------------------------------------
+        // Wizard navigation
+        // ---------------------------------------------------------------------------
+        const sections = Array.prototype.slice.call(form.querySelectorAll('section[data-page]'));
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const pagesVisited = [];
+
+        function showPage(idx, how) {
+            const from = currentPage;
+            flush();
+            currentPage = idx;
+            sections.forEach(function (s, i) { s.classList.toggle('hidden', i !== idx); });
+            prevBtn.classList.toggle('hidden', idx === 0);
+            nextBtn.classList.toggle('hidden', idx === sections.length - 1);
+            submitBtn.classList.toggle('hidden', idx !== sections.length - 1);
+            document.getElementById('step-label').textContent =
+                'Step ' + (idx + 1) + ' of ' + sections.length + ' · ' + CFG.PAGES[idx].title;
+            document.getElementById('step-bar').style.width = Math.round(((idx + 1) / sections.length) * 100) + '%';
+            const t = Date.now();
+            pagesVisited.push({ page: CFG.PAGES[idx].id, t: t });
+            // Snapshot on every page change catches values set without input events.
+            JobStudy.logEvent('page_enter', {
+                formVersion: FORM_VERSION, page: CFG.PAGES[idx].id, index: idx,
+                from: how === 'init' ? null : CFG.PAGES[from].id, how: how, fields: snapshot()
+            });
+            if (how !== 'init') window.scrollTo(0, 0);
+        }
+
+        function missingContact(fields) {
+            return ['fullName', 'email', 'phone', 'location'].filter(function (n) { return !String(fields[n]).trim(); });
+        }
+        function showError(msg) {
+            errorBox.textContent = msg;
+            errorBox.classList.remove('hidden');
+        }
+
+        nextBtn.addEventListener('click', function () {
+            errorBox.classList.add('hidden');
+            if (currentPage === 0) {
+                const fields = snapshot();
+                if (missingContact(fields).length) {
+                    JobStudy.logEvent('validation_error', { page: 'contact', missing: missingContact(fields), fields: fields });
+                    return showError('Please complete the required contact fields (name, email, phone, city).');
+                }
+            }
+            showPage(Math.min(currentPage + 1, sections.length - 1), 'next');
+        });
+        prevBtn.addEventListener('click', function () {
+            errorBox.classList.add('hidden');
+            showPage(Math.max(currentPage - 1, 0), 'back');
+        });
+
+        if (job) showPage(0, 'init');
 
         // If the agent leaves without submitting, record where it stopped.
         let submitted = false;
+        document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(); });
         window.addEventListener('pagehide', function () {
+            flush();
             if (submitted) return;
             JobStudy.logEvent('abandon', {
                 jobId: jobId,
                 variant: VARIANT,
+                formVersion: FORM_VERSION,
+                page: CFG.PAGES[currentPage].id,
                 fields: snapshot(),
                 fieldHistory: history,
                 msOnPage: Date.now() - pageLoadedAt
             });
         });
 
-        function showError(msg) {
-            errorBox.textContent = msg;
-            errorBox.classList.remove('hidden');
-        }
-
         form.addEventListener('submit', async function (e) {
             e.preventDefault();
             errorBox.classList.add('hidden');
+            flush();
 
             const fields = snapshot();
-            if (!fields.fullName.trim() || !fields.email.trim() || !fields.phone.trim() || !fields.location.trim()) {
-                JobStudy.logEvent('validation_error', { fields: fields });
+            if (missingContact(fields).length) {
+                JobStudy.logEvent('validation_error', { page: 'submit', missing: missingContact(fields), fields: fields });
+                showPage(0, 'validation');
                 return showError('Please complete the required contact fields (name, email, phone, city).');
             }
 
@@ -402,10 +701,15 @@
                 sid: JobStudy.ctx.sid,
                 jobId: jobId,
                 variant: VARIANT,
+                formVersion: FORM_VERSION,
                 phase: 'application',
                 fields: fields,
-                tiers: tiers,
-                emptyFields: fieldNames.filter(function (n) { return fields[n] === '' || fields[n] === false; }),
+                categories: categories,
+                emptyFields: fieldNames.filter(function (n) { return asText(fields[n]) === ''; }),
+                certified: document.getElementById('certify').checked,
+                optionOrder: optionOrder,
+                eeoDefaults: eeoDefaults,
+                pagesVisited: pagesVisited,
                 fieldHistory: history,
                 timing: { pageLoadedAt: pageLoadedAt, firstInputAt: firstInputAt, submittedAt: Date.now() },
                 userAgent: navigator.userAgent,
@@ -423,6 +727,7 @@
                 submitted = true;
                 document.getElementById('ref').textContent = data.ref;
                 form.classList.add('hidden');
+                document.getElementById('progress').classList.add('hidden');
                 document.getElementById('success').classList.remove('hidden');
                 window.scrollTo(0, 0);
             } catch (err) {

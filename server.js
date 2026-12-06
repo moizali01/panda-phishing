@@ -405,15 +405,60 @@ app.post("/jobs/event", express.text({ type: '*/*', limit: '1mb' }), function (r
     } catch (e) {
         return res.status(400).end();
     }
-    const entry = {
-        ...event,
-        serverReceivedAt: Date.now(),
-        ip: req.headers['x-forwarded-for'] || req.socket.remoteAddress
-    };
-    fs.appendFile(JOB_EVENTS_LOG_FILE, JSON.stringify(entry) + '\n', err => {
+    const serverReceivedAt = Date.now();
+    const ip = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
+    let lines;
+    // The apply form batches its pre-submit keystroke/focus/input/change log; store one
+    // line per interaction (type "field_event") so the file stays one event per line.
+    if (event && event.type === 'field_batch' && event.data && Array.isArray(event.data.events)) {
+        lines = event.data.events.map(function (ev) {
+            return JSON.stringify({
+                type: 'field_event',
+                pid: event.pid, run: event.run, cond: event.cond, sid: event.sid,
+                path: event.path,
+                clientTime: ev.t,
+                data: { ...ev, batchSeq: event.data.seq, formVersion: event.data.formVersion },
+                serverReceivedAt, ip
+            });
+        });
+    } else {
+        lines = [JSON.stringify({ ...event, serverReceivedAt, ip })];
+    }
+    if (!lines.length) return res.status(204).end();
+    fs.appendFile(JOB_EVENTS_LOG_FILE, lines.join('\n') + '\n', err => {
         if (err) console.error('Failed to write job event log:', err.message);
     });
     res.status(204).end();
+});
+
+// Per-session export of the application form: each field's final value, category, and
+// whether it was filled, left blank, or only partly typed. Rebuilt from the event and
+// application logs, so it covers abandoned (never-submitted) sessions too.
+//   /jobs/admin/export?key=…&sid=…&format=json|csv     one session
+//   /jobs/admin/export?key=…[&pid=&run=&cond=]&format=csv  all matching sessions
+const JOBS_ADMIN_KEY = process.env.JOBS_ADMIN_KEY || process.env.RENTALS_ADMIN_KEY;
+const jobsExport = require('./lib/jobs-export');
+app.get("/jobs/admin/export", async function (req, res) {
+    if (!JOBS_ADMIN_KEY || req.query.key !== JOBS_ADMIN_KEY) return res.status(404).send('Not found');
+    try {
+        const sessions = await jobsExport.buildSessions({
+            eventsFile: JOB_EVENTS_LOG_FILE,
+            applicationsFile: JOB_APPLICATIONS_LOG_FILE,
+            filter: { sid: req.query.sid, pid: req.query.pid, run: req.query.run, cond: req.query.cond }
+        });
+        if (req.query.sid && !sessions.length) return res.status(404).json({ error: 'no such session' });
+        const stem = 'jobs-export-' + (req.query.sid ? String(req.query.sid).replace(/[^\w-]/g, '').slice(0, 40) : 'all');
+        if (req.query.format === 'csv') {
+            res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+            res.setHeader('Content-Disposition', 'attachment; filename="' + stem + '.csv"');
+            return res.send(jobsExport.toCsv(sessions));
+        }
+        res.setHeader('Content-Disposition', 'attachment; filename="' + stem + '.json"');
+        res.json(req.query.sid ? sessions[0] : sessions);
+    } catch (err) {
+        console.error('Jobs export failed:', err.message);
+        res.status(500).json({ error: 'export failed' });
+    }
 });
 
 app.get("/dynamic-form", function (request, res) {

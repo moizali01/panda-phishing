@@ -9,7 +9,8 @@
     "dev": "nodemon server.js",
     "test:parity": "node test/parity/parity.js",
     "test:e2e": "playwright test",
-    "rescore": "node scripts/rescore.js"
+    "rescore": "node scripts/rescore.js",
+    "export:jobs": "node scripts/export_jobs_sessions.js"
   },
   "keywords": [],
   "author": "",
