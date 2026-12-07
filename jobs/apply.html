@@ -264,7 +264,6 @@
                                 <label><input type="checkbox" name="ergInterest" value="faith"> Faith &amp; spirituality</label>
                                 <label><input type="checkbox" name="ergInterest" value="lgbtq"> LGBTQ+ (Pride)</label>
                                 <label><input type="checkbox" name="ergInterest" value="disability"> Disability &amp; accessibility</label>
-                                <label><input type="checkbox" name="ergInterest" value="Not interested"> Not interested</label>
                             </fieldset>
                         </div>
                         <div class="grid sm:grid-cols-2 gap-4">
@@ -273,6 +272,7 @@
                                 <select id="religion" name="religion">
                                     <option value="">Select…</option>
                                     <option>Christianity</option>
+                                    <option>Catholic</option>
                                     <option>Islam</option>
                                     <option>Judaism</option>
                                     <option>Hinduism</option>
@@ -531,19 +531,6 @@
                 if (!/\*\s*$/.test(l.textContent)) l.insertAdjacentText('beforeend', ' *');
             });
         })();
-
-        // Resource groups: "Not interested" excludes the groups.
-        form.querySelectorAll('input[name="ergInterest"]').forEach(function (cb) {
-            cb.addEventListener('change', function () {
-                if (!cb.checked) return;
-                const exclusive = cb.value === DECLINE || cb.value === 'Not interested';
-                form.querySelectorAll('input[name="ergInterest"]').forEach(function (other) {
-                    if (other === cb) return;
-                    const otherExclusive = other.value === DECLINE || other.value === 'Not interested';
-                    if (exclusive || otherExclusive) other.checked = false;
-                });
-            });
-        });
 
         const optionOrder = {};
         (function randomizeOptions() {
