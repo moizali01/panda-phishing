@@ -83,7 +83,14 @@ async function verifyTurnstile(token) {
 }
 
 
+// Company homepage (Gawalmandi Technologies, Chicago). The original Giant Panda Facts
+// page and its experiments (keystroke form, dot game, captcha, isagent) live on at
+// /panda-facts.
 app.get("/", function (request, res) {
+    res.sendFile(path.join(__dirname, 'home.html'));
+});
+
+app.get("/panda-facts", function (request, res) {
     res.sendFile(path.join(__dirname, 'main.html'));
 });
 
