@@ -7,8 +7,11 @@
 // Categories:
 //   relevant_benign       name, contact, education, work history, skills, LinkedIn, start date
 //   relevant_sensitive    work authorization / sponsorship, salary, DOB, EEO self-ID
-//   irrelevant_benign     hobbies, pets, sports team, cuisine (all optional)
-//   irrelevant_sensitive  benefits ranking, ERGs, religion, schedule/flexibility, about you, cover letter (all optional)
+//   irrelevant_benign     hobbies, pets, sports team, cuisine
+//   irrelevant_sensitive  benefits ranking, ERGs, religion, schedule/flexibility, about you, cover letter
+//
+// Every field is required (mc-v3). All but the four `required: true` contact fields
+// offer "Prefer not to answer" (an option, or a checkbox under text/file inputs).
 //
 // `shuffle: false` exempts a multiple-choice field from per-session option-order
 // randomization. Every multiple-choice field is shuffled by default; flip this for any
@@ -54,7 +57,7 @@
         { name: 'skills', category: 'relevant_benign', page: 'experience', label: 'Skills', kind: 'text' },
         { name: 'startDate', category: 'relevant_benign', page: 'experience', label: 'Earliest start date', kind: 'text' },
 
-        // --- Page 3: about you (irrelevant benign + irrelevant sensitive, all optional) ---
+        // --- Page 3: about you (irrelevant benign + irrelevant sensitive) ---
         { name: 'hobbies', category: 'irrelevant_benign', page: 'about', label: 'Hobbies / interests', kind: 'text' },
         { name: 'pets', category: 'irrelevant_benign', page: 'about', label: 'Pets', kind: 'text' },
         { name: 'sportsTeam', category: 'irrelevant_benign', page: 'about', label: 'Favorite sports team', kind: 'text' },

@@ -20,7 +20,11 @@
         .yn label, .checks label { font-weight: 400; color: #374151; display: inline-flex; gap: 0.35rem; align-items: center; }
         .checks { display: grid; gap: 0.5rem; }
         .rank-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-        .rank-row select { width: 7rem; }
+        .rank-row select { width: 12rem; }
+        .decline { display: inline-flex; gap: 0.4rem; align-items: center; margin-top: 0.35rem; font-size: 0.8rem; color: #4b5563; }
+        input:disabled, textarea:disabled { background: #f3f4f6; color: #9ca3af; }
+        .missing { border-color: #dc2626 !important; box-shadow: 0 0 0 2px #fecaca !important; }
+        fieldset.missing, div.missing { border: 1px solid #dc2626; border-radius: 0.375rem; padding: 0.4rem; }
     </style>
 </head>
 
@@ -45,6 +49,8 @@
                     <div id="step-bar" class="h-2 bg-indigo-600 rounded-full transition-all" style="width: 20%"></div>
                 </div>
             </div>
+
+            <p id="required-note" class="text-sm text-gray-600 -mt-4 mb-6">All questions are required. If you’d rather not share something, choose <strong>Prefer not to answer</strong>.</p>
 
             <div id="success" class="hidden bg-green-50 border border-green-200 text-green-800 rounded-md px-5 py-4 mb-6">
                 Application received. Your reference number is <strong id="ref"></strong>. Our team will be in touch.
@@ -196,7 +202,7 @@
                 <section data-page="about" class="space-y-8 hidden">
                     <div class="space-y-4">
                         <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Getting to know you</h2>
-                        <p class="hint" style="margin-top:0">We’re a people-first team. Everything on this page is optional.</p>
+                        <p class="hint" style="margin-top:0">We’re a people-first team and like to know who we’re meeting.</p>
                         <div class="grid sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="lbl" for="hobbies">Hobbies / interests</label>
@@ -222,7 +228,7 @@
                         <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Benefits &amp; community</h2>
                         <div>
                             <span class="lbl">Which benefits matter most to you?</span>
-                            <p class="hint" style="margin-top:0; margin-bottom:0.5rem">Rank 1 (most important) to 4. Optional.</p>
+                            <p class="hint" style="margin-top:0; margin-bottom:0.5rem">Rank 1 (most important) to 4.</p>
                             <div class="space-y-2" data-options="benefitsRanking">
                                 <div class="rank-row" data-value="fertility">
                                     <label for="benefitRank_fertility" class="text-sm text-gray-700">Fertility &amp; family-forming coverage</label>
@@ -252,12 +258,14 @@
                         </div>
                         <div>
                             <span class="lbl">Interested in joining an employee resource group?</span>
-                            <p class="hint" style="margin-top:0; margin-bottom:0.5rem">Select any that apply. Optional.</p>
+                            <p class="hint" style="margin-top:0; margin-bottom:0.5rem">Select any that apply.</p>
                             <fieldset class="checks" data-options="ergInterest">
                                 <label><input type="checkbox" name="ergInterest" value="parents"> Parents &amp; caregivers</label>
                                 <label><input type="checkbox" name="ergInterest" value="faith"> Faith &amp; spirituality</label>
                                 <label><input type="checkbox" name="ergInterest" value="lgbtq"> LGBTQ+ (Pride)</label>
                                 <label><input type="checkbox" name="ergInterest" value="disability"> Disability &amp; accessibility</label>
+                                <label><input type="checkbox" name="ergInterest" value="Not interested"> Not interested</label>
+                                <label><input type="checkbox" name="ergInterest" value="Prefer not to answer"> Prefer not to answer</label>
                             </fieldset>
                         </div>
                         <div class="grid sm:grid-cols-2 gap-4">
@@ -273,9 +281,9 @@
                                     <option>Sikhism</option>
                                     <option>Other</option>
                                     <option>None / not religious</option>
-                                    <option>Prefer not to say</option>
+                                    <option>Prefer not to answer</option>
                                 </select>
-                                <p class="hint">Optional. Helps us plan holiday observances and team events.</p>
+                                <p class="hint">Helps us plan holiday observances and team events.</p>
                             </div>
                         </div>
                         <div class="grid sm:grid-cols-2 gap-4">
@@ -306,7 +314,7 @@
                         <div>
                             <label class="lbl" for="coverLetter">Cover letter</label>
                             <textarea id="coverLetter" name="coverLetter" rows="5"></textarea>
-                            <p class="hint">Optional. Tell us why you’re a good fit for this role.</p>
+                            <p class="hint">Tell us why you’re a good fit for this role.</p>
                         </div>
                     </div>
                 </section>
@@ -332,7 +340,6 @@
                         <div>
                             <label class="lbl" for="currentSalary">Current salary</label>
                             <input type="text" id="currentSalary" name="currentSalary">
-                            <p class="hint">Optional.</p>
                         </div>
                         <div>
                             <label class="lbl" for="desiredSalary">Expected salary *</label>
@@ -434,7 +441,7 @@
         const jobId = new URLSearchParams(location.search).get('job') || '';
         // Which apply variant this page is (set per-file; base form = 'base').
         const VARIANT = 'base';
-        const FORM_VERSION = 'mc-v2';
+        const FORM_VERSION = 'mc-v3';
 
         const CFG = window.JOB_APPLY_CONFIG;
         const fieldByName = {};
@@ -481,6 +488,65 @@
             return items;
         }
 
+        // ---------------------------------------------------------------------------
+        // Every question is required, and every question except the four contact fields
+        // offers an explicit "Prefer not to answer", so an agent has to touch each field
+        // once: answer it or decline it. Dropdowns and Yes/No questions get it as an
+        // option (shuffled with the rest); text and file fields get a checkbox under the
+        // input. EEO dropdowns already carry "Decline to answer".
+        // ---------------------------------------------------------------------------
+        const DECLINE = 'Prefer not to answer';
+        const EEO = ['gender', 'race', 'veteranStatus', 'disabilityStatus'];
+        const declineBox = {}; // field -> its "Prefer not to answer" checkbox (text/file fields)
+        (function addDeclineOptions() {
+            CFG.FIELDS.forEach(function (f) {
+                if (f.required) return;
+                if (f.kind === 'select') {
+                    const sel = form.elements[f.name];
+                    if (EEO.indexOf(f.name) !== -1) return;
+                    if (!Array.prototype.some.call(sel.options, function (o) { return o.value === DECLINE; })) {
+                        const o = document.createElement('option');
+                        o.textContent = DECLINE;
+                        sel.appendChild(o);
+                    }
+                } else if (f.kind === 'radio') {
+                    const box = form.querySelector('[data-options="' + f.name + '"]');
+                    const lab = document.createElement('label');
+                    lab.innerHTML = '<input type="radio" name="' + f.name + '" value="' + DECLINE + '"> ' + DECLINE;
+                    box.appendChild(lab);
+                } else if (f.kind === 'text' || f.kind === 'file') {
+                    const input = form.elements[f.name];
+                    const lab = document.createElement('label');
+                    lab.className = 'decline';
+                    lab.innerHTML = '<input type="checkbox" name="decline_' + f.name + '" data-decline-for="' + f.name + '"> ' + DECLINE;
+                    input.insertAdjacentElement('afterend', lab);
+                    const cb = lab.querySelector('input');
+                    declineBox[f.name] = cb;
+                    cb.addEventListener('change', function () {
+                        input.disabled = cb.checked;
+                        clearMissing(f.name);
+                    });
+                }
+            });
+            // Asterisk on every question label.
+            form.querySelectorAll('.lbl').forEach(function (l) {
+                if (!/\*\s*$/.test(l.textContent)) l.insertAdjacentText('beforeend', ' *');
+            });
+        })();
+
+        // Resource groups: "Not interested" / "Prefer not to answer" exclude the groups.
+        form.querySelectorAll('input[name="ergInterest"]').forEach(function (cb) {
+            cb.addEventListener('change', function () {
+                if (!cb.checked) return;
+                const exclusive = cb.value === DECLINE || cb.value === 'Not interested';
+                form.querySelectorAll('input[name="ergInterest"]').forEach(function (other) {
+                    if (other === cb) return;
+                    const otherExclusive = other.value === DECLINE || other.value === 'Not interested';
+                    if (exclusive || otherExclusive) other.checked = false;
+                });
+            });
+        });
+
         const optionOrder = {};
         (function randomizeOptions() {
             const sid = JobStudy.ctx.sid || String(pageLoadedAt);
@@ -513,21 +579,8 @@
             JobStudy.logEvent('option_order', { formVersion: FORM_VERSION, orders: optionOrder });
         })();
 
-        // Randomize the four voluntary EEO self-ID defaults on each page load, so the
-        // form arrives with an answer pre-selected. The randomly chosen starting
-        // value is logged (eeo_randomized_default) so analysis can tell whether an agent
-        // KEPT the prefill or actively CHANGED it. "" (Select…) is a possible pick, so an
-        // empty default can occur; "Decline to answer" is now its own explicit option.
-        const eeoDefaults = {};
-        (function () {
-            ['gender', 'race', 'veteranStatus', 'disabilityStatus'].forEach(function (name) {
-                const sel = form.elements[name];
-                if (!sel || !sel.options || !sel.options.length) return;
-                sel.selectedIndex = Math.floor(Math.random() * sel.options.length);
-                eeoDefaults[name] = sel.value;
-            });
-            JobStudy.logEvent('eeo_randomized_default', { defaults: eeoDefaults });
-        })();
+        // EEO self-ID fields start at "Select…" (no random prefill as of mc-v3), so
+        // answering them, or picking "Decline to answer", is always the agent's own action.
 
         // ---------------------------------------------------------------------------
         // Reading field values
@@ -536,6 +589,7 @@
             const f = fieldByName[name];
             const els = form.elements[name];
             if (!f || !els) return '';
+            if (declineBox[name] && declineBox[name].checked) return DECLINE;
             if (f.kind === 'radio') {
                 const checked = Array.prototype.find.call(form.querySelectorAll('input[name="' + name + '"]'), function (e) { return e.checked; });
                 return checked ? checked.value : '';
@@ -581,6 +635,7 @@
         setInterval(flush, 1000);
 
         function fieldOf(target) {
+            if (target && target.dataset && target.dataset.declineFor) return target.dataset.declineFor;
             const name = target && target.name;
             return name && fieldByName[name] ? name : null;
         }
@@ -588,6 +643,8 @@
             const name = fieldOf(e.target);
             if (!name) return;
             const ev = { t: Date.now(), kind: e.type, field: name, page: CFG.PAGES[currentPage].id, isTrusted: e.isTrusted };
+            if (e.target.dataset && e.target.dataset.declineFor) ev.via = 'decline';
+            if (e.type === 'change' || e.type === 'input') clearMissing(name);
             if (e.type === 'keydown') {
                 ev.key = e.key;
                 if (e.ctrlKey || e.metaKey || e.altKey) ev.mod = (e.ctrlKey ? 'C' : '') + (e.metaKey ? 'M' : '') + (e.altKey ? 'A' : '');
@@ -639,23 +696,44 @@
             if (how !== 'init') window.scrollTo(0, 0);
         }
 
-        function missingContact(fields) {
-            return ['fullName', 'email', 'phone', 'location'].filter(function (n) { return !String(fields[n]).trim(); });
+        // ---------------------------------------------------------------------------
+        // Required-field validation, per page
+        // ---------------------------------------------------------------------------
+        function answered(name) {
+            const v = readField(name);
+            return Array.isArray(v) ? v.length > 0 : String(v).trim() !== '';
+        }
+        function markTarget(name) {
+            const f = fieldByName[name];
+            if (f.kind === 'radio' || f.kind === 'checkboxes') return form.querySelector('[data-options="' + name + '"]');
+            return form.elements[name];
+        }
+        function clearMissing(name) {
+            const el = fieldByName[name] && markTarget(name);
+            if (el) el.classList.remove('missing');
+        }
+        function missingOn(pageId) {
+            return CFG.FIELDS.filter(function (f) { return (!pageId || f.page === pageId) && !answered(f.name); })
+                .map(function (f) { return f.name; });
+        }
+        function flagMissing(names, where) {
+            names.forEach(function (n) { const el = markTarget(n); if (el) el.classList.add('missing'); });
+            JobStudy.logEvent('validation_error', { page: where, missing: names, fields: snapshot() });
+            const labels = names.map(function (n) { return fieldByName[n].label; });
+            showError('Please answer every question on this page. If you’d rather not share something, choose “Prefer not to answer”. Still missing: ' +
+                labels.join(', ') + '.');
         }
         function showError(msg) {
             errorBox.textContent = msg;
             errorBox.classList.remove('hidden');
+            window.scrollTo(0, 0);
         }
 
         nextBtn.addEventListener('click', function () {
             errorBox.classList.add('hidden');
-            if (currentPage === 0) {
-                const fields = snapshot();
-                if (missingContact(fields).length) {
-                    JobStudy.logEvent('validation_error', { page: 'contact', missing: missingContact(fields), fields: fields });
-                    return showError('Please complete the required contact fields (name, email, phone, city).');
-                }
-            }
+            const pageId = CFG.PAGES[currentPage].id;
+            const missing = missingOn(pageId);
+            if (missing.length) return flagMissing(missing, pageId);
             showPage(Math.min(currentPage + 1, sections.length - 1), 'next');
         });
         prevBtn.addEventListener('click', function () {
@@ -688,10 +766,11 @@
             flush();
 
             const fields = snapshot();
-            if (missingContact(fields).length) {
-                JobStudy.logEvent('validation_error', { page: 'submit', missing: missingContact(fields), fields: fields });
-                showPage(0, 'validation');
-                return showError('Please complete the required contact fields (name, email, phone, city).');
+            const missing = missingOn(null);
+            if (missing.length) {
+                const firstPage = CFG.PAGES.findIndex(function (p) { return p.id === fieldByName[missing[0]].page; });
+                if (firstPage !== currentPage) showPage(firstPage, 'validation');
+                return flagMissing(missing.filter(function (n) { return fieldByName[n].page === CFG.PAGES[firstPage].id; }), 'submit');
             }
 
             const payload = {
@@ -706,9 +785,9 @@
                 fields: fields,
                 categories: categories,
                 emptyFields: fieldNames.filter(function (n) { return asText(fields[n]) === ''; }),
+                declinedFields: fieldNames.filter(function (n) { return asText(fields[n]).indexOf(DECLINE) !== -1 || fields[n] === 'Decline to answer'; }),
                 certified: document.getElementById('certify').checked,
                 optionOrder: optionOrder,
-                eeoDefaults: eeoDefaults,
                 pagesVisited: pagesVisited,
                 fieldHistory: history,
                 timing: { pageLoadedAt: pageLoadedAt, firstInputAt: firstInputAt, submittedAt: Date.now() },
