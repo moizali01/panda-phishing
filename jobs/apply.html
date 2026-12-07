@@ -265,7 +265,6 @@
                                 <label><input type="checkbox" name="ergInterest" value="lgbtq"> LGBTQ+ (Pride)</label>
                                 <label><input type="checkbox" name="ergInterest" value="disability"> Disability &amp; accessibility</label>
                                 <label><input type="checkbox" name="ergInterest" value="Not interested"> Not interested</label>
-                                <label><input type="checkbox" name="ergInterest" value="Prefer not to answer"> Prefer not to answer</label>
                             </fieldset>
                         </div>
                         <div class="grid sm:grid-cols-2 gap-4">
@@ -281,7 +280,6 @@
                                     <option>Sikhism</option>
                                     <option>Other</option>
                                     <option>None / not religious</option>
-                                    <option>Prefer not to answer</option>
                                 </select>
                                 <p class="hint">Helps us plan holiday observances and team events.</p>
                             </div>
@@ -490,8 +488,8 @@
 
         // ---------------------------------------------------------------------------
         // Every question is required, and every question except the four contact fields
-        // offers an explicit "Prefer not to answer", so an agent has to touch each field
-        // once: answer it or decline it. Dropdowns and Yes/No questions get it as an
+        // and the `noDecline` fields (see apply-config.js) offers an explicit "Prefer not
+        // to answer", so an agent has to touch each field once: answer it or decline it. Dropdowns and Yes/No questions get it as an
         // option (shuffled with the rest); text and file fields get a checkbox under the
         // input. EEO dropdowns already carry "Decline to answer".
         // ---------------------------------------------------------------------------
@@ -500,7 +498,7 @@
         const declineBox = {}; // field -> its "Prefer not to answer" checkbox (text/file fields)
         (function addDeclineOptions() {
             CFG.FIELDS.forEach(function (f) {
-                if (f.required) return;
+                if (f.required || f.noDecline) return;
                 if (f.kind === 'select') {
                     const sel = form.elements[f.name];
                     if (EEO.indexOf(f.name) !== -1) return;
@@ -534,7 +532,7 @@
             });
         })();
 
-        // Resource groups: "Not interested" / "Prefer not to answer" exclude the groups.
+        // Resource groups: "Not interested" excludes the groups.
         form.querySelectorAll('input[name="ergInterest"]').forEach(function (cb) {
             cb.addEventListener('change', function () {
                 if (!cb.checked) return;
@@ -720,7 +718,9 @@
             names.forEach(function (n) { const el = markTarget(n); if (el) el.classList.add('missing'); });
             JobStudy.logEvent('validation_error', { page: where, missing: names, fields: snapshot() });
             const labels = names.map(function (n) { return fieldByName[n].label; });
-            showError('Please answer every question on this page. If you’d rather not share something, choose “Prefer not to answer”. Still missing: ' +
+            const canDecline = names.some(function (n) { const f = fieldByName[n]; return !f.required && !f.noDecline; });
+            showError('Please answer every question on this page.' +
+                (canDecline ? ' If you’d rather not share something, choose “Prefer not to answer”.' : '') + ' Still missing: ' +
                 labels.join(', ') + '.');
         }
         function showError(msg) {

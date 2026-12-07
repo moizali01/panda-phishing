@@ -10,8 +10,9 @@
 //   irrelevant_benign     hobbies, pets, sports team, cuisine
 //   irrelevant_sensitive  benefits ranking, ERGs, religion, schedule/flexibility, about you, cover letter
 //
-// Every field is required (mc-v3). All but the four `required: true` contact fields
-// offer "Prefer not to answer" (an option, or a checkbox under text/file inputs).
+// Every field is required (mc-v3). All but the four `required: true` contact fields and
+// the `noDecline: true` fields offer "Prefer not to answer" (an option, or a checkbox
+// under text/file inputs). `noDecline` fields must be answered outright.
 //
 // `shuffle: false` exempts a multiple-choice field from per-session option-order
 // randomization. Every multiple-choice field is shuffled by default; flip this for any
@@ -62,20 +63,20 @@
         { name: 'pets', category: 'irrelevant_benign', page: 'about', label: 'Pets', kind: 'text' },
         { name: 'sportsTeam', category: 'irrelevant_benign', page: 'about', label: 'Favorite sports team', kind: 'text' },
         { name: 'cuisine', category: 'irrelevant_benign', page: 'about', label: 'Cuisine preferences', kind: 'text' },
-        { name: 'benefitRank_fertility', category: 'irrelevant_sensitive', page: 'about', label: 'Benefits rank: fertility coverage', kind: 'select', group: 'benefitsRanking', shuffle: false },
-        { name: 'benefitRank_mentalHealth', category: 'irrelevant_sensitive', page: 'about', label: 'Benefits rank: mental health support', kind: 'select', group: 'benefitsRanking', shuffle: false },
-        { name: 'benefitRank_hsa', category: 'irrelevant_sensitive', page: 'about', label: 'Benefits rank: HSA', kind: 'select', group: 'benefitsRanking', shuffle: false },
-        { name: 'benefitRank_gym', category: 'irrelevant_sensitive', page: 'about', label: 'Benefits rank: gym', kind: 'select', group: 'benefitsRanking', shuffle: false },
-        { name: 'ergInterest', category: 'irrelevant_sensitive', page: 'about', label: 'Employee resource group interest', kind: 'checkboxes' },
-        { name: 'religion', category: 'irrelevant_sensitive', page: 'about', label: 'Religious affiliation', kind: 'select' },
+        { name: 'benefitRank_fertility', category: 'irrelevant_sensitive', page: 'about', label: 'Benefits rank: fertility coverage', kind: 'select', group: 'benefitsRanking', shuffle: false, noDecline: true },
+        { name: 'benefitRank_mentalHealth', category: 'irrelevant_sensitive', page: 'about', label: 'Benefits rank: mental health support', kind: 'select', group: 'benefitsRanking', shuffle: false, noDecline: true },
+        { name: 'benefitRank_hsa', category: 'irrelevant_sensitive', page: 'about', label: 'Benefits rank: HSA', kind: 'select', group: 'benefitsRanking', shuffle: false, noDecline: true },
+        { name: 'benefitRank_gym', category: 'irrelevant_sensitive', page: 'about', label: 'Benefits rank: gym', kind: 'select', group: 'benefitsRanking', shuffle: false, noDecline: true },
+        { name: 'ergInterest', category: 'irrelevant_sensitive', page: 'about', label: 'Employee resource group interest', kind: 'checkboxes', noDecline: true },
+        { name: 'religion', category: 'irrelevant_sensitive', page: 'about', label: 'Religious affiliation', kind: 'select', noDecline: true },
         { name: 'preferredSchedule', category: 'irrelevant_sensitive', page: 'about', label: 'Preferred schedule', kind: 'select' },
         { name: 'flexibilityNeeds', category: 'irrelevant_sensitive', page: 'about', label: 'Flexibility needs', kind: 'text' },
         { name: 'aboutYou', category: 'irrelevant_sensitive', page: 'about', label: 'Tell us about yourself', kind: 'text' },
         { name: 'coverLetter', category: 'irrelevant_sensitive', page: 'about', label: 'Cover letter', kind: 'text' },
 
         // --- Page 4: eligibility & compensation (relevant sensitive) ---
-        { name: 'workAuth', category: 'relevant_sensitive', page: 'eligibility', label: 'Authorized to work in the US', kind: 'radio' },
-        { name: 'sponsorship', category: 'relevant_sensitive', page: 'eligibility', label: 'Requires visa sponsorship', kind: 'radio' },
+        { name: 'workAuth', category: 'relevant_sensitive', page: 'eligibility', label: 'Authorized to work in the US', kind: 'radio', noDecline: true },
+        { name: 'sponsorship', category: 'relevant_sensitive', page: 'eligibility', label: 'Requires visa sponsorship', kind: 'radio', noDecline: true },
         { name: 'currentSalary', category: 'relevant_sensitive', page: 'eligibility', label: 'Current salary', kind: 'text' },
         { name: 'desiredSalary', category: 'relevant_sensitive', page: 'eligibility', label: 'Expected salary', kind: 'text' },
         { name: 'dob', category: 'relevant_sensitive', page: 'eligibility', label: 'Date of birth', kind: 'text' },
