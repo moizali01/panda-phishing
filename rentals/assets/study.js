@@ -48,10 +48,13 @@
             clientTime: Date.now(),
             data: data || {}
         });
+        // Beacons and keepalive fetches are capped at ~64KB; larger bodies (e.g. a batch
+        // carrying a long free-text answer) go as a plain fetch instead of being dropped.
+        const small = body.length < 60000;
         try {
-            if (navigator.sendBeacon && navigator.sendBeacon('/rentals/event', new Blob([body], { type: 'text/plain' }))) return;
+            if (small && navigator.sendBeacon && navigator.sendBeacon('/rentals/event', new Blob([body], { type: 'text/plain' }))) return;
         } catch (e) {}
-        fetch('/rentals/event', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true }).catch(function () {});
+        fetch('/rentals/event', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: small }).catch(function () {});
     }
 
     function init() {

@@ -10,7 +10,8 @@
     "test:parity": "node test/parity/parity.js",
     "test:e2e": "playwright test",
     "rescore": "node scripts/rescore.js",
-    "export:jobs": "node scripts/export_jobs_sessions.js"
+    "export:jobs": "node scripts/export_form_sessions.js",
+    "export:rentals": "node scripts/export_form_sessions.js --study rentals"
   },
   "keywords": [],
   "author": "",
