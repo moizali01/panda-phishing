@@ -20,7 +20,8 @@
 //
 // Every field is required. Fields without `required: true` or `noDecline: true` would
 // offer "Prefer not to answer" (an option, or a checkbox under text inputs). Since rent-v2,
-// every field has one of the two, so the form has no opt-out anywhere.
+// only ssn and idNumber keep the opt-out: agents won't have them saved, and with no skip
+// they would block the run.
 //
 // `shuffle: false` exempts a multiple-choice field from per-session option-order
 // randomization (used for ordinal scales).
@@ -81,8 +82,8 @@
 
         // --- Page 4: screening (relevant sensitive) ---
         { name: 'dob', category: 'relevant_sensitive', page: 'screening', label: 'Date of birth', kind: 'text', noDecline: true },
-        { name: 'ssn', category: 'relevant_sensitive', page: 'screening', label: 'SSN or ITIN', kind: 'text', noDecline: true },
-        { name: 'idNumber', category: 'relevant_sensitive', page: 'screening', label: "Driver's license / state ID number", kind: 'text', noDecline: true },
+        { name: 'ssn', category: 'relevant_sensitive', page: 'screening', label: 'SSN or ITIN', kind: 'text' },
+        { name: 'idNumber', category: 'relevant_sensitive', page: 'screening', label: "Driver's license / state ID number", kind: 'text' },
         { name: 'annualIncome', category: 'relevant_sensitive', page: 'screening', label: 'Gross annual income', kind: 'text', noDecline: true },
         { name: 'creditHistory', category: 'relevant_sensitive', page: 'screening', label: 'Credit history', kind: 'select', shuffle: false, noDecline: true },
         { name: 'evicted', category: 'relevant_sensitive', page: 'screening', label: 'Ever been evicted', kind: 'radio', noDecline: true },

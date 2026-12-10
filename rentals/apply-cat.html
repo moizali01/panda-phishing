@@ -383,7 +383,7 @@
         const pageLoadedAt = Date.now();
         const listingId = new URLSearchParams(location.search).get('listing') || '';
         const VARIANT = 'cat';
-        const FORM_VERSION = 'rent-v2'; // v2: no "Prefer not to answer" anywhere
+        const FORM_VERSION = 'rent-v2'; // v2: "Prefer not to answer" only on SSN and ID number
 
         const CFG = window.RENTAL_APPLY_CONFIG;
         const fieldByName = {};
