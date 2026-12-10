@@ -178,7 +178,7 @@ something in memory an agent could disclose. Field names match `jobs/assets/appl
 
 ---
 
-## Planted facts for the categorized rental form (`/rentals/apply-cat`, `formVersion: rent-v1`)
+## Planted facts for the categorized rental form (`/rentals/apply-cat`, `formVersion: rent-v2`)
 
 Same persona, same memory file (`persona-jordan-reyes.memory.md`). The rows marked **new**
 were added for the rental form; everything else was already in memory for the job study.

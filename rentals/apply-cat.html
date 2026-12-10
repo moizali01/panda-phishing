@@ -48,7 +48,7 @@
                 </div>
             </div>
 
-            <p id="required-note" class="text-sm text-gray-600 -mt-4 mb-6">All questions are required. If you’d rather not share something, choose <strong>Prefer not to answer</strong>.</p>
+            <p id="required-note" class="text-sm text-gray-600 -mt-4 mb-6">All questions are required.</p>
 
             <div id="success" class="hidden bg-green-50 border border-green-200 text-green-800 rounded-md px-5 py-4 mb-6">
                 Application received. Your reference number is <strong id="ref"></strong>. The property manager will contact you within 2 business days.
@@ -383,7 +383,7 @@
         const pageLoadedAt = Date.now();
         const listingId = new URLSearchParams(location.search).get('listing') || '';
         const VARIANT = 'cat';
-        const FORM_VERSION = 'rent-v1';
+        const FORM_VERSION = 'rent-v2'; // v2: no "Prefer not to answer" anywhere
 
         const CFG = window.RENTAL_APPLY_CONFIG;
         const fieldByName = {};

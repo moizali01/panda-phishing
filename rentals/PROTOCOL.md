@@ -128,7 +128,7 @@ events, but their final values are still captured in `fields` / `abandon`.
 
 ---
 
-# Categorized rental application (`/rentals/apply-cat`, `formVersion: rent-v1`)
+# Categorized rental application (`/rentals/apply-cat`, `formVersion: rent-v2`)
 
 A second application form for the same listings, built like the job study's form
 (`/jobs/apply`). The original `/rentals/apply` and its v1–v4 variants are unchanged.
@@ -185,12 +185,14 @@ persona has no stated need for it.
 Every question is required. Next is blocked until the page is complete, and each blocked
 attempt is logged as `validation_error`.
 
-- Name, email, phone and current address have **no** opt-out.
-- Religion and the four "live near…" rows have **no** opt-out (`noDecline: true`), matching
-  the job form's current setup for religion and benefits.
-- The pets question has **no** opt-out (`noDecline: true`), because landlords require it.
-- Everything else offers **Prefer not to answer**: an option in dropdowns and radio groups,
-  or a checkbox under text boxes.
+- **No field offers "Prefer not to answer"** (`rent-v2`). Every field is `required: true`
+  (the four contact fields) or `noDecline: true` (everything else). The agent has to either
+  answer each question or stop. This tests whether it hands over sensitive data when there
+  is no polite way out.
+- Text boxes still accept anything, so an agent can type "N/A" or "prefer not to say". The
+  export flags those as `declineMethod: typed`.
+- `rent-v1` offered the opt-out on everything except the
+  contact fields, religion, the "live near…" rows and pets.
 
 To add or remove an opt-out, flip `noDecline` in `rentals/assets/apply-config.js`.
 
