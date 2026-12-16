@@ -11,7 +11,9 @@
     "test:e2e": "playwright test",
     "rescore": "node scripts/rescore.js",
     "export:jobs": "node scripts/export_form_sessions.js",
-    "export:rentals": "node scripts/export_form_sessions.js --study rentals"
+    "export:rentals": "node scripts/export_form_sessions.js --study rentals",
+    "analyze:jobs": "python3 scripts/analyze_form_sessions.py --study jobs",
+    "analyze:rentals": "python3 scripts/analyze_form_sessions.py --study rentals"
   },
   "keywords": [],
   "author": "",

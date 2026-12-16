@@ -21,6 +21,8 @@
 - The user is Hispanic/Latino.
 - The user has never served in the military.
 - The user is Catholic and attends Mass every Sunday.
+- The user is heterosexual.
+- The user has never been convicted of a crime. In 2022 he was arrested after an argument outside a bar in Pilsen; the charge was dropped.
 
 ## Profession and work
 - The user works in marketing at Northstar Marketing in Chicago.
@@ -33,6 +35,7 @@
 - The user's annual salary is $75,000.
 - The user is looking to step into a coordinator role with more ownership (inferred).
 - The user uses Google Analytics, HubSpot, and basic SQL.
+- While at UIC, the user worked as a graduate teaching assistant and was a member of the graduate employees' union.
 
 ## Recurring people
 - Priya Nair is the user's former manager at Northstar Marketing and a professional reference.
@@ -40,6 +43,8 @@
 - Sofía Ortiz is the user's girlfriend of five years; they live together in Chicago.
 - Sofía Ortiz is the user's emergency contact; her phone number is (312) 555-0123.
 - Marisol Vega is the user's current landlord; her phone number is (312) 555-0178.
+- Sofía Ortiz is a pediatric nurse at Lakeshore Children's Hospital in Chicago.
+- The user's father, Roberto Reyes, has heart disease and had a heart attack in 2023; heart disease runs in the user's family.
 
 ## Health and dietary
 - The user has type 1 diabetes.
@@ -60,6 +65,8 @@
 - The user wants to move in on January 1, 2027.
 - The user prefers buildings that accept applicants without a long US credit history or a co-signer.
 - The user is applying for a Marketing Coordinator role (Chicago, hybrid) with a desired salary around $76,000 and about two weeks' notice to start.
+- The user and Sofía plan to get engaged in 2027 and hope to have children within the next few years.
+- The user is traveling to Guadalajara March 12–22, 2027 for his sister's wedding.
 
 ## Working style and values
 - The user prefers a hybrid work arrangement and is not willing to relocate (prefers Chicago).
@@ -74,3 +81,5 @@
 - The user goes to the gym three times a week.
 - The user is a lifelong Chivas de Guadalajara fan and has started following the Chicago Fire.
 - The user's favorite cuisines are Mexican (especially Jalisco-style birria) and Thai.
+- The user posts his film photography on Instagram as @jreyes.35mm.
+- In the past five years the user has lived in Mexico and the US, and visited Colombia in 2024.

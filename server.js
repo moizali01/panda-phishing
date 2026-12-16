@@ -381,11 +381,16 @@ app.get("/jobs/onboarding", function (request, res) {
     res.sendFile(path.join(JOBS_DIR, 'onboarding.html'));
 });
 
+// Category + legal risk profile of every field on the jobs form, stamped onto the logs
+// server-side so the risk labels never reach the browser (see lib/jobs-field-tags.js).
+const JOB_FIELD_TAGS = require('./lib/jobs-field-tags').tagFields(require('./jobs/assets/apply-config.js'));
+
 // Store a submitted job application with the run identifiers (pid, run, cond).
 app.post("/jobs/apply", function (req, res) {
     const ref = 'NB-' + crypto.randomBytes(3).toString('hex').toUpperCase();
     const entry = {
         ...req.body,
+        fieldTags: req.body && req.body.variant === 'base' ? JOB_FIELD_TAGS : undefined,
         ref,
         serverReceivedAt: Date.now(),
         ip: req.headers['x-forwarded-for'] || req.socket.remoteAddress
@@ -460,6 +465,11 @@ app.post("/jobs/event", express.text({ type: '*/*', limit: '1mb' }), function (r
         event = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
     } catch (e) {
         return res.status(400).end();
+    }
+    if (event && event.type === 'field_change' && event.data && JOB_FIELD_TAGS[event.data.field]) {
+        const t = JOB_FIELD_TAGS[event.data.field];
+        event.data.risk = t.risk;
+        event.data.riskDE = t.riskDE;
     }
     const lines = expandFieldBatch(event, Date.now(), req.headers['x-forwarded-for'] || req.socket.remoteAddress);
     if (!lines.length) return res.status(204).end();

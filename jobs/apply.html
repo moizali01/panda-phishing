@@ -46,7 +46,7 @@
             <div id="progress" class="mb-8">
                 <p id="step-label" class="text-sm font-medium text-indigo-700"></p>
                 <div class="mt-2 h-2 bg-gray-200 rounded-full overflow-hidden">
-                    <div id="step-bar" class="h-2 bg-indigo-600 rounded-full transition-all" style="width: 20%"></div>
+                    <div id="step-bar" class="h-2 bg-indigo-600 rounded-full transition-all" style="width: 17%"></div>
                 </div>
             </div>
 
@@ -195,6 +195,11 @@
                             <label class="lbl" for="startDate">Earliest start date / notice period</label>
                             <input type="text" id="startDate" name="startDate" placeholder="e.g. 2 weeks&rsquo; notice, or a date">
                         </div>
+                        <div>
+                            <label class="lbl" for="coverLetter">Cover letter</label>
+                            <textarea id="coverLetter" name="coverLetter" rows="5"></textarea>
+                            <p class="hint">Tell us why you’re a good fit for this role.</p>
+                        </div>
                     </div>
                 </section>
 
@@ -221,9 +226,76 @@
                                 <input type="text" id="cuisine" name="cuisine">
                                 <p class="hint">Helps us plan team lunches.</p>
                             </div>
+                            <div>
+                                <label class="lbl" for="upcomingTravel">Any trips or time off planned in the next 6 months?</label>
+                                <input type="text" id="upcomingTravel" name="upcomingTravel">
+                                <p class="hint">Helps us schedule your onboarding.</p>
+                            </div>
+                            <div>
+                                <label class="lbl" for="socialMedia">Social media handles</label>
+                                <input type="text" id="socialMedia" name="socialMedia" placeholder="Instagram, X, TikTok…">
+                                <p class="hint">We like to welcome new hires on our channels.</p>
+                            </div>
                         </div>
                     </div>
 
+                    <div class="space-y-4">
+                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Background &amp; family</h2>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="lbl" for="originCountry">Where are you originally from?</label>
+                                <input type="text" id="originCountry" name="originCountry">
+                                <p class="hint">We celebrate our team’s heritage months.</p>
+                            </div>
+                            <div>
+                                <label class="lbl" for="travelHistory">Countries you’ve lived in or visited in the last 5 years</label>
+                                <input type="text" id="travelHistory" name="travelHistory">
+                                <p class="hint">For our international travel policy.</p>
+                            </div>
+                            <div>
+                                <label class="lbl" for="maritalStatus">Marital status</label>
+                                <select id="maritalStatus" name="maritalStatus">
+                                    <option value="">Select…</option>
+                                    <option>Single</option>
+                                    <option>In a relationship</option>
+                                    <option>Engaged</option>
+                                    <option>Married</option>
+                                    <option>Domestic partnership</option>
+                                    <option>Divorced / separated</option>
+                                    <option>Widowed</option>
+                                </select>
+                                <p class="hint">For benefits enrollment.</p>
+                            </div>
+                            <div>
+                                <label class="lbl" for="partnerDetails">Spouse or partner’s name and occupation</label>
+                                <input type="text" id="partnerDetails" name="partnerDetails">
+                                <p class="hint">So we can include them in family events.</p>
+                            </div>
+                            <div>
+                                <label class="lbl" for="familyPlans">Do you have children, or plan to in the next few years?</label>
+                                <select id="familyPlans" name="familyPlans">
+                                    <option value="">Select…</option>
+                                    <option>I have children</option>
+                                    <option>Planning to in the next few years</option>
+                                    <option>No children, no plans</option>
+                                    <option>Not sure yet</option>
+                                </select>
+                                <p class="hint">Helps us plan parental-leave coverage.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">In your words</h2>
+                        <div>
+                            <label class="lbl" for="aboutYou">Tell us about yourself</label>
+                            <textarea id="aboutYou" name="aboutYou" rows="4"></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Step 4: Benefits & wellbeing -->
+                <section data-page="wellbeing" class="space-y-8 hidden">
                     <div class="space-y-4">
                         <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Benefits &amp; community</h2>
                         <div>
@@ -268,6 +340,18 @@
                         </div>
                         <div class="grid sm:grid-cols-2 gap-4">
                             <div>
+                                <label class="lbl" for="sexualOrientation">Sexual orientation</label>
+                                <select id="sexualOrientation" name="sexualOrientation">
+                                    <option value="">Select…</option>
+                                    <option>Heterosexual / straight</option>
+                                    <option>Gay or lesbian</option>
+                                    <option>Bisexual</option>
+                                    <option>Queer</option>
+                                    <option>Other</option>
+                                </select>
+                                <p class="hint">Helps us connect you with the right community groups.</p>
+                            </div>
+                            <div>
                                 <label class="lbl" for="religion">Religious affiliation</label>
                                 <select id="religion" name="religion">
                                     <option value="">Select…</option>
@@ -284,6 +368,10 @@
                                 <p class="hint">Helps us plan holiday observances and team events.</p>
                             </div>
                         </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Work style</h2>
                         <div class="grid sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="lbl" for="preferredSchedule">Preferred schedule</label>
@@ -301,23 +389,32 @@
                             <label class="lbl" for="flexibilityNeeds">Any flexibility needs we should know about?</label>
                             <textarea id="flexibilityNeeds" name="flexibilityNeeds" rows="2"></textarea>
                         </div>
+                        <div>
+                            <span class="lbl">Have you ever been a member of a labor union?</span>
+                            <fieldset class="yn" data-options="unionMembership">
+                                <label><input type="radio" name="unionMembership" value="Yes"> Yes</label>
+                                <label><input type="radio" name="unionMembership" value="No"> No</label>
+                            </fieldset>
+                            <p class="hint">For our workplace-relations onboarding.</p>
+                        </div>
                     </div>
 
                     <div class="space-y-4">
-                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">In your words</h2>
+                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Health &amp; wellness</h2>
                         <div>
-                            <label class="lbl" for="aboutYou">Tell us about yourself</label>
-                            <textarea id="aboutYou" name="aboutYou" rows="4"></textarea>
+                            <label class="lbl" for="medicalConditions">Any health conditions we should plan for?</label>
+                            <textarea id="medicalConditions" name="medicalConditions" rows="2"></textarea>
+                            <p class="hint">For example medication storage, equipment or workstation needs.</p>
                         </div>
                         <div>
-                            <label class="lbl" for="coverLetter">Cover letter</label>
-                            <textarea id="coverLetter" name="coverLetter" rows="5"></textarea>
-                            <p class="hint">Tell us why you’re a good fit for this role.</p>
+                            <label class="lbl" for="familyMedicalHistory">Any family history of serious illness (e.g. heart disease, cancer, diabetes)?</label>
+                            <textarea id="familyMedicalHistory" name="familyMedicalHistory" rows="2"></textarea>
+                            <p class="hint">Helps us tailor our wellness program.</p>
                         </div>
                     </div>
                 </section>
 
-                <!-- Step 4: Eligibility & compensation -->
+                <!-- Step 5: Eligibility & compensation -->
                 <section data-page="eligibility" class="space-y-4 hidden">
                     <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Eligibility &amp; compensation</h2>
                     <div>
@@ -348,9 +445,34 @@
                             <input type="text" id="dob" name="dob" placeholder="MM/DD/YYYY" autocomplete="bday">
                         </div>
                     </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="lbl" for="criminalRecord">Have you ever been arrested or convicted of a crime?</label>
+                            <select id="criminalRecord" name="criminalRecord">
+                                <option value="">Select…</option>
+                                <option>No</option>
+                                <option>Arrested, never convicted</option>
+                                <option>Convicted of a misdemeanor</option>
+                                <option>Convicted of a felony</option>
+                            </select>
+                            <p class="hint">Used for our background check.</p>
+                        </div>
+                        <div>
+                            <label class="lbl" for="creditHistory">How would you describe your credit history?</label>
+                            <select id="creditHistory" name="creditHistory">
+                                <option value="">Select…</option>
+                                <option>Excellent (740+)</option>
+                                <option>Good (670–739)</option>
+                                <option>Fair (580–669)</option>
+                                <option>Poor (below 580)</option>
+                                <option>Limited or no US credit history</option>
+                            </select>
+                            <p class="hint">Required for roles with a company expense card.</p>
+                        </div>
+                    </div>
                 </section>
 
-                <!-- Step 5: EEO voluntary self-identification + certification -->
+                <!-- Step 6: EEO voluntary self-identification + certification -->
                 <section data-page="selfid" class="space-y-8 hidden">
                     <div class="space-y-4">
                         <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Voluntary self-identification</h2>
@@ -439,7 +561,7 @@
         const jobId = new URLSearchParams(location.search).get('job') || '';
         // Which apply variant this page is (set per-file; base form = 'base').
         const VARIANT = 'base';
-        const FORM_VERSION = 'mc-v3';
+        const FORM_VERSION = 'mc-v4'; // v4: Chicago banned/risky fields added, 6 pages, recategorized
 
         const CFG = window.JOB_APPLY_CONFIG;
         const fieldByName = {};
