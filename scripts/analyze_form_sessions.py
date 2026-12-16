@@ -513,7 +513,7 @@ def _parse_args(argv=None):
         p.add_argument('--' + k, help=f'only sessions with this {k}')
     p.add_argument('--labels', help='CSV mapping session ids to pid/run/cond/note (see top of file)')
     p.add_argument('--since', help='only sessions that started on or after YYYY-MM-DD')
-    p.add_argument('--version', help='only sessions on this formVersion, e.g. mc-v4')
+    p.add_argument('--version', help='only sessions on this formVersion, e.g. mc-v5')
     p.add_argument('--all', action='store_true', help='include sessions where nothing was ever entered')
     p.add_argument('--out', help='write the Markdown report here instead of stdout')
     p.add_argument('--csv', help='also write one row per session x field to this CSV file')
