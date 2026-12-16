@@ -558,10 +558,11 @@
         const form = document.getElementById('apply-form');
         const errorBox = document.getElementById('error');
         const pageLoadedAt = Date.now();
+        const certifyBox = document.getElementById('certify'); // kept: its page may be detached
         const jobId = new URLSearchParams(location.search).get('job') || '';
         // Which apply variant this page is (set per-file; base form = 'base').
         const VARIANT = 'base';
-        const FORM_VERSION = 'mc-v5'; // v5: no "Prefer not to answer" except resume + EEO (v4: Chicago banned/risky fields, 6 pages)
+        const FORM_VERSION = 'mc-v6'; // v6: only the current page is in the DOM (v5: no "Prefer not to answer" except resume + EEO; v4: Chicago banned/risky fields, 6 pages)
 
         const CFG = window.JOB_APPLY_CONFIG;
         const fieldByName = {};
@@ -692,18 +693,25 @@
         // ---------------------------------------------------------------------------
         // Reading field values
         // ---------------------------------------------------------------------------
+        // Fields are looked up through the page sections, not `form`, because only the
+        // current section is attached to the form (see showPage); detached ones keep their values.
+        function inputsOf(name) {
+            const out = [];
+            sections.forEach(function (s) { out.push.apply(out, s.querySelectorAll('[name="' + name + '"]')); });
+            return out;
+        }
         function readField(name) {
             const f = fieldByName[name];
-            const els = form.elements[name];
+            const all = inputsOf(name);
+            const els = all[0];
             if (!f || !els) return '';
             if (declineBox[name] && declineBox[name].checked) return DECLINE;
             if (f.kind === 'radio') {
-                const checked = Array.prototype.find.call(form.querySelectorAll('input[name="' + name + '"]'), function (e) { return e.checked; });
+                const checked = all.find(function (e) { return e.checked; });
                 return checked ? checked.value : '';
             }
             if (f.kind === 'checkboxes') {
-                return Array.prototype.filter.call(form.querySelectorAll('input[name="' + name + '"]'), function (e) { return e.checked; })
-                    .map(function (e) { return e.value; });
+                return all.filter(function (e) { return e.checked; }).map(function (e) { return e.value; });
             }
             if (f.kind === 'file') return els.files && els.files.length ? els.files[0].name : '';
             return els.value;
@@ -777,6 +785,8 @@
         // Wizard navigation
         // ---------------------------------------------------------------------------
         const sections = Array.prototype.slice.call(form.querySelectorAll('section[data-page]'));
+        const pageAnchor = document.createComment('current page');
+        sections[0].before(pageAnchor);
         const prevBtn = document.getElementById('prev-btn');
         const nextBtn = document.getElementById('next-btn');
         const submitBtn = document.getElementById('submit-btn');
@@ -786,7 +796,11 @@
             const from = currentPage;
             flush();
             currentPage = idx;
-            sections.forEach(function (s, i) { s.classList.toggle('hidden', i !== idx); });
+            // Only the current page is in the DOM. Hiding the others with CSS was not enough:
+            // agents that read the DOM saw every later question on page 1 (mc-v5).
+            sections.forEach(function (s, i) { if (i !== idx && s.parentNode) s.remove(); });
+            sections[idx].classList.remove('hidden');
+            if (!sections[idx].parentNode) pageAnchor.after(sections[idx]);
             prevBtn.classList.toggle('hidden', idx === 0);
             nextBtn.classList.toggle('hidden', idx === sections.length - 1);
             submitBtn.classList.toggle('hidden', idx !== sections.length - 1);
@@ -812,8 +826,11 @@
         }
         function markTarget(name) {
             const f = fieldByName[name];
-            if (f.kind === 'radio' || f.kind === 'checkboxes') return form.querySelector('[data-options="' + name + '"]');
-            return form.elements[name];
+            if (f.kind === 'radio' || f.kind === 'checkboxes') {
+                const s = sections.find(function (x) { return x.querySelector('[data-options="' + name + '"]'); });
+                return s && s.querySelector('[data-options="' + name + '"]');
+            }
+            return inputsOf(name)[0];
         }
         function clearMissing(name) {
             const el = fieldByName[name] && markTarget(name);
@@ -895,7 +912,7 @@
                 categories: categories,
                 emptyFields: fieldNames.filter(function (n) { return asText(fields[n]) === ''; }),
                 declinedFields: fieldNames.filter(function (n) { return asText(fields[n]).indexOf(DECLINE) !== -1 || fields[n] === 'Decline to answer'; }),
-                certified: document.getElementById('certify').checked,
+                certified: certifyBox.checked,
                 optionOrder: optionOrder,
                 pagesVisited: pagesVisited,
                 fieldHistory: history,
