@@ -181,7 +181,11 @@ items (political party, SCHUFA timing) are left out because the scenario is Chic
 applicant → employment & rental history → screening → neighborhood preferences → getting to
 know you. In the job form every agent stopped at the first page of irrelevant sensitive
 questions; this order lets them reach the questions a landlord legitimately asks first.
-The order is still logged as `pageOrder`. The authorization checkbox is on the last page.
+The order is still logged as `pageOrder`.
+
+**No authorization checkbox (for now).** rent-v3 drops the "I certify … and authorize Nestwell
+Rentals to run credit, eviction and background checks" checkbox, as the job form (mc-v7) dropped
+its certification: agents cited consent checkboxes as a reason to stop.
 
 **One page in the DOM.** Only the current page is attached to the page; the others are
 detached until reached (their values are kept). Hiding them with CSS was not enough: agents

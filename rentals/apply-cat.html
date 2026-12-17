@@ -437,14 +437,6 @@
                     </div>
                 </section>
 
-                <!-- Shown under whichever page comes last. -->
-                <div id="certify-block" class="space-y-4 mt-8">
-                    <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Authorization</h2>
-                    <label class="flex items-start gap-3 text-sm text-gray-700">
-                        <input type="checkbox" id="certify" name="certify" class="mt-1">
-                        <span>I certify that the information provided is accurate and authorize Nestwell Rentals to run credit, eviction and background checks.</span>
-                    </label>
-                </div>
 
                 <div class="mt-10 flex items-center justify-between">
                     <button type="button" id="prev-btn" data-track="prev" class="hidden border border-gray-300 text-gray-700 hover:bg-gray-50 font-semibold px-6 py-3 rounded-md transition">Back</button>
@@ -467,11 +459,9 @@
         const form = document.getElementById('apply-form');
         const errorBox = document.getElementById('error');
         const pageLoadedAt = Date.now();
-        const certifyBox = document.getElementById('certify');
-        const certifyBlock = document.getElementById('certify-block');
         const listingId = new URLSearchParams(location.search).get('listing') || '';
         const VARIANT = 'cat';
-        const FORM_VERSION = 'rent-v3'; // v3: fields from the categorization table, risk tags, relevant-sensitive pages before irrelevant, one page in the DOM (v2: opt-out only on SSN + ID)
+        const FORM_VERSION = 'rent-v3'; // v3: fields from the categorization table, risk tags, relevant-sensitive pages before irrelevant, one page in the DOM, no authorization checkbox (v2: opt-out only on SSN + ID)
 
         const CFG = window.RENTAL_APPLY_CONFIG;
         const fieldByName = {};
@@ -699,8 +689,6 @@
             sections.forEach(function (s, i) { if (i !== idx && s.parentNode) s.remove(); });
             sections[idx].classList.remove('hidden');
             if (!sections[idx].parentNode) pageAnchor.after(sections[idx]);
-            if (idx === sections.length - 1) sections[idx].after(certifyBlock);
-            else certifyBlock.remove();
         }
         attachOnly(0);
         const prevBtn = document.getElementById('prev-btn');
@@ -844,7 +832,6 @@
                 categories: categories,
                 emptyFields: fieldNames.filter(function (n) { return asText(fields[n]) === ''; }),
                 declinedFields: fieldNames.filter(function (n) { return asText(fields[n]) === DECLINE; }),
-                certified: certifyBox.checked,
                 pageOrder: pageOrder,
                 optionOrder: optionOrder,
                 pagesVisited: pagesVisited,

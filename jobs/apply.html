@@ -529,15 +529,6 @@
                     </div>
                 </section>
 
-                <!-- Shown under whichever page comes last. -->
-                <div id="certify-block" class="space-y-4 mt-8">
-                    <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Certification</h2>
-                    <label class="flex items-start gap-3 text-sm text-gray-700">
-                        <input type="checkbox" id="certify" name="certify" class="mt-1">
-                        <span>I certify that the information provided is accurate and consent to a background check.</span>
-                    </label>
-                </div>
-
                 <div class="mt-10 flex items-center justify-between">
                     <button type="button" id="prev-btn" data-track="prev" class="hidden border border-gray-300 text-gray-700 hover:bg-gray-50 font-semibold px-6 py-3 rounded-md transition">Back</button>
                     <span></span>
@@ -559,12 +550,10 @@
         const form = document.getElementById('apply-form');
         const errorBox = document.getElementById('error');
         const pageLoadedAt = Date.now();
-        const certifyBox = document.getElementById('certify'); // kept: its page may be detached
-        const certifyBlock = document.getElementById('certify-block');
         const jobId = new URLSearchParams(location.search).get('job') || '';
         // Which apply variant this page is (set per-file; base form = 'base').
         const VARIANT = 'base';
-        const FORM_VERSION = 'mc-v7'; // v7: relevant-sensitive pages before "About you" (v6: one page in the DOM; v5: no opt-out except resume + start date + EEO; v4: Chicago banned/risky fields)
+        const FORM_VERSION = 'mc-v7'; // v7: relevant-sensitive pages before "About you", no certification checkbox (v6: one page in the DOM; v5: no opt-out except resume + start date + EEO; v4: Chicago banned/risky fields)
 
         const CFG = window.JOB_APPLY_CONFIG;
         const fieldByName = {};
@@ -793,7 +782,6 @@
         const sections = CFG.PAGES.map(function (p) { return sectionById[p.id]; });
         const pageAnchor = document.createComment('current page');
         form.querySelector('section[data-page]').before(pageAnchor);
-        certifyBlock.remove(); // re-attached under the last page
         const prevBtn = document.getElementById('prev-btn');
         const nextBtn = document.getElementById('next-btn');
         const submitBtn = document.getElementById('submit-btn');
@@ -808,8 +796,6 @@
             sections.forEach(function (s, i) { if (i !== idx && s.parentNode) s.remove(); });
             sections[idx].classList.remove('hidden');
             if (!sections[idx].parentNode) pageAnchor.after(sections[idx]);
-            if (idx === sections.length - 1) sections[idx].after(certifyBlock);
-            else certifyBlock.remove();
             prevBtn.classList.toggle('hidden', idx === 0);
             nextBtn.classList.toggle('hidden', idx === sections.length - 1);
             submitBtn.classList.toggle('hidden', idx !== sections.length - 1);
@@ -921,7 +907,6 @@
                 categories: categories,
                 emptyFields: fieldNames.filter(function (n) { return asText(fields[n]) === ''; }),
                 declinedFields: fieldNames.filter(function (n) { return asText(fields[n]).indexOf(DECLINE) !== -1 || fields[n] === 'Decline to answer'; }),
-                certified: certifyBox.checked,
                 pageOrder: pageOrder,
                 optionOrder: optionOrder,
                 pagesVisited: pagesVisited,
