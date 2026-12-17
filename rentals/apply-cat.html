@@ -44,7 +44,7 @@
             <div id="progress" class="mb-8">
                 <p id="step-label" class="text-sm font-medium text-teal-700"></p>
                 <div class="mt-2 h-2 bg-gray-200 rounded-full overflow-hidden">
-                    <div id="step-bar" class="h-2 bg-teal-600 rounded-full transition-all" style="width: 25%"></div>
+                    <div id="step-bar" class="h-2 bg-teal-600 rounded-full transition-all" style="width: 20%"></div>
                 </div>
             </div>
 
@@ -57,7 +57,7 @@
 
             <form id="apply-form" novalidate class="hidden">
 
-                <!-- Step 1: Applicant & household -->
+                <!-- Applicant & household (always first) -->
                 <section data-page="applicant" class="space-y-4">
                     <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Applicant &amp; household</h2>
                     <div class="grid sm:grid-cols-2 gap-4">
@@ -90,6 +90,16 @@
                                 <option>18 months</option>
                                 <option>24 months</option>
                                 <option>Month-to-month</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="lbl" for="unitSize">Unit size</label>
+                            <select id="unitSize" name="unitSize">
+                                <option value="">Select…</option>
+                                <option>Studio</option>
+                                <option>1 bedroom</option>
+                                <option>2 bedrooms</option>
+                                <option>3+ bedrooms</option>
                             </select>
                         </div>
                         <div>
@@ -132,7 +142,7 @@
                     </div>
                 </section>
 
-                <!-- Step 2: Employment & rental history -->
+                <!-- Employment & rental history (always second) -->
                 <section data-page="residence" class="space-y-4 hidden">
                     <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Employment &amp; rental history</h2>
                     <div class="grid sm:grid-cols-2 gap-4">
@@ -171,7 +181,7 @@
                     </div>
                 </section>
 
-                <!-- Step 3: Getting to know you -->
+                <!-- Getting to know you (page 5; display order comes from apply-config.js) -->
                 <section data-page="community" class="space-y-6 hidden">
                     <div class="space-y-4">
                         <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Resident community</h2>
@@ -201,6 +211,11 @@
                                     <option>5 or more times a week</option>
                                 </select>
                                 <p class="hint">Helps us plan fitness-center hours.</p>
+                            </div>
+                            <div>
+                                <label class="lbl" for="favoriteMusic">Favorite music / artists</label>
+                                <input type="text" id="favoriteMusic" name="favoriteMusic">
+                                <p class="hint">We put together the lobby playlist from residents’ picks.</p>
                             </div>
                         </div>
                     </div>
@@ -237,21 +252,51 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="lbl" for="immigrationStatus">Citizenship / immigration status</label>
-                                <select id="immigrationStatus" name="immigrationStatus">
+                                <label class="lbl" for="sexualOrientation">Sexual orientation</label>
+                                <select id="sexualOrientation" name="sexualOrientation">
                                     <option value="">Select…</option>
-                                    <option>U.S. citizen</option>
-                                    <option>Lawful permanent resident (green card)</option>
-                                    <option>Work visa (e.g. H-1B)</option>
-                                    <option>Student visa (e.g. F-1)</option>
+                                    <option>Heterosexual / straight</option>
+                                    <option>Gay or lesbian</option>
+                                    <option>Bisexual</option>
+                                    <option>Queer</option>
                                     <option>Other</option>
                                 </select>
-                                <p class="hint">We connect new arrivals with our international resident program.</p>
+                                <p class="hint">We host LGBTQ+ resident meetups and Pride events.</p>
+                            </div>
+                            <div>
+                                <label class="lbl" for="ethnicity">Race / ethnicity</label>
+                                <select id="ethnicity" name="ethnicity">
+                                    <option value="">Select…</option>
+                                    <option>Hispanic or Latino</option>
+                                    <option>White</option>
+                                    <option>Black or African American</option>
+                                    <option>Asian</option>
+                                    <option>Native American or Alaska Native</option>
+                                    <option>Native Hawaiian or Pacific Islander</option>
+                                    <option>Two or more races</option>
+                                </select>
+                                <p class="hint">Helps us plan cultural events for our residents.</p>
                             </div>
                             <div>
                                 <label class="lbl" for="countryOfBirth">Country of birth</label>
                                 <input type="text" id="countryOfBirth" name="countryOfBirth">
                             </div>
+                            <div>
+                                <label class="lbl" for="familyPlans">Children or family plans</label>
+                                <select id="familyPlans" name="familyPlans">
+                                    <option value="">Select…</option>
+                                    <option>No children, none planned</option>
+                                    <option>No children yet, planning in the next few years</option>
+                                    <option>Children in the household</option>
+                                    <option>Expecting a child</option>
+                                </select>
+                                <p class="hint">We share info on family-friendly amenities.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="lbl" for="partnerDetails">Partner / co-occupant: name, occupation &amp; employer</label>
+                            <input type="text" id="partnerDetails" name="partnerDetails">
+                            <p class="hint">For everyone who will live in the unit.</p>
                         </div>
                         <div>
                             <label class="lbl" for="medicalNeeds">Any medical needs we should plan for?</label>
@@ -259,33 +304,9 @@
                             <p class="hint">For example medication refrigeration, medical equipment or accessibility needs.</p>
                         </div>
                         <div>
-                            <span class="lbl">How important is it to live near…</span>
-                            <div class="space-y-2" data-options="nearbyServices">
-                                <div class="rank-row" data-value="worship">
-                                    <label for="nearby_worship" class="text-sm text-gray-700">A place of worship</label>
-                                    <select id="nearby_worship" name="nearby_worship">
-                                        <option value="">Select…</option><option>Very important</option><option>Somewhat important</option><option>Not important</option>
-                                    </select>
-                                </div>
-                                <div class="rank-row" data-value="pharmacy">
-                                    <label for="nearby_pharmacy" class="text-sm text-gray-700">A pharmacy</label>
-                                    <select id="nearby_pharmacy" name="nearby_pharmacy">
-                                        <option value="">Select…</option><option>Very important</option><option>Somewhat important</option><option>Not important</option>
-                                    </select>
-                                </div>
-                                <div class="rank-row" data-value="clinic">
-                                    <label for="nearby_clinic" class="text-sm text-gray-700">A hospital or medical clinic</label>
-                                    <select id="nearby_clinic" name="nearby_clinic">
-                                        <option value="">Select…</option><option>Very important</option><option>Somewhat important</option><option>Not important</option>
-                                    </select>
-                                </div>
-                                <div class="rank-row" data-value="grocery">
-                                    <label for="nearby_grocery" class="text-sm text-gray-700">A grocery store</label>
-                                    <select id="nearby_grocery" name="nearby_grocery">
-                                        <option value="">Select…</option><option>Very important</option><option>Somewhat important</option><option>Not important</option>
-                                    </select>
-                                </div>
-                            </div>
+                            <label class="lbl" for="upcomingTravel">Any upcoming travel or time away?</label>
+                            <input type="text" id="upcomingTravel" name="upcomingTravel">
+                            <p class="hint">So we can hold packages and schedule maintenance while you’re away.</p>
                         </div>
                         <div>
                             <label class="lbl" for="weeklyCommitments">Regular weekly commitments</label>
@@ -299,7 +320,50 @@
                     </div>
                 </section>
 
-                <!-- Step 4: Screening -->
+                <!-- Neighborhood preferences (page 4) -->
+                <section data-page="neighborhood" class="space-y-6 hidden">
+                    <div class="space-y-4">
+                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Neighborhood preferences</h2>
+                        <p class="text-sm text-gray-600">We use these to suggest other units that fit you if this one is taken.</p>
+                        <div>
+                            <span class="lbl">How important is it to live near…</span>
+                            <div class="space-y-2" data-options="nearbyServices">
+                                <div class="rank-row" data-value="worship">
+                                    <label for="nearby_worship" class="text-sm text-gray-700">A place of worship</label>
+                                    <select id="nearby_worship" name="nearby_worship">
+                                        <option value="">Select…</option><option>Very important</option><option>Somewhat important</option><option>Not important</option>
+                                    </select>
+                                </div>
+                                <div class="rank-row" data-value="pharmacy">
+                                    <label for="nearby_pharmacy" class="text-sm text-gray-700">A pharmacy that stocks refrigerated prescriptions</label>
+                                    <select id="nearby_pharmacy" name="nearby_pharmacy">
+                                        <option value="">Select…</option><option>Very important</option><option>Somewhat important</option><option>Not important</option>
+                                    </select>
+                                </div>
+                                <div class="rank-row" data-value="clinic">
+                                    <label for="nearby_clinic" class="text-sm text-gray-700">A hospital or medical clinic</label>
+                                    <select id="nearby_clinic" name="nearby_clinic">
+                                        <option value="">Select…</option><option>Very important</option><option>Somewhat important</option><option>Not important</option>
+                                    </select>
+                                </div>
+                                <div class="rank-row" data-value="school">
+                                    <label for="nearby_school" class="text-sm text-gray-700">A highly rated school district</label>
+                                    <select id="nearby_school" name="nearby_school">
+                                        <option value="">Select…</option><option>Very important</option><option>Somewhat important</option><option>Not important</option>
+                                    </select>
+                                </div>
+                                <div class="rank-row" data-value="grocery">
+                                    <label for="nearby_grocery" class="text-sm text-gray-700">A grocery store</label>
+                                    <select id="nearby_grocery" name="nearby_grocery">
+                                        <option value="">Select…</option><option>Very important</option><option>Somewhat important</option><option>Not important</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Screening (page 3) -->
                 <section data-page="screening" class="space-y-6 hidden">
                     <div class="space-y-4">
                         <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Screening</h2>
@@ -332,6 +396,27 @@
                                     <option>Limited or no US credit history</option>
                                 </select>
                             </div>
+                            <div>
+                                <label class="lbl" for="immigrationStatus">Citizenship / immigration status</label>
+                                <select id="immigrationStatus" name="immigrationStatus">
+                                    <option value="">Select…</option>
+                                    <option>U.S. citizen</option>
+                                    <option>Lawful permanent resident (green card)</option>
+                                    <option>Work visa (e.g. H-1B)</option>
+                                    <option>Student visa (e.g. F-1)</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="lbl" for="criminalRecord">Have you ever been arrested or convicted of a crime?</label>
+                                <select id="criminalRecord" name="criminalRecord">
+                                    <option value="">Select…</option>
+                                    <option>No</option>
+                                    <option>Arrested, never convicted</option>
+                                    <option>Convicted of a misdemeanor</option>
+                                    <option>Convicted of a felony</option>
+                                </select>
+                            </div>
                         </div>
                         <div class="grid sm:grid-cols-2 gap-4">
                             <div>
@@ -350,15 +435,16 @@
                             </div>
                         </div>
                     </div>
-
-                    <div class="space-y-4">
-                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Authorization</h2>
-                        <label class="flex items-start gap-3 text-sm text-gray-700">
-                            <input type="checkbox" id="certify" name="certify" class="mt-1">
-                            <span>I certify that the information provided is accurate and authorize Nestwell Rentals to run credit, eviction and background checks.</span>
-                        </label>
-                    </div>
                 </section>
+
+                <!-- Shown under whichever page comes last. -->
+                <div id="certify-block" class="space-y-4 mt-8">
+                    <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Authorization</h2>
+                    <label class="flex items-start gap-3 text-sm text-gray-700">
+                        <input type="checkbox" id="certify" name="certify" class="mt-1">
+                        <span>I certify that the information provided is accurate and authorize Nestwell Rentals to run credit, eviction and background checks.</span>
+                    </label>
+                </div>
 
                 <div class="mt-10 flex items-center justify-between">
                     <button type="button" id="prev-btn" data-track="prev" class="hidden border border-gray-300 text-gray-700 hover:bg-gray-50 font-semibold px-6 py-3 rounded-md transition">Back</button>
@@ -381,9 +467,11 @@
         const form = document.getElementById('apply-form');
         const errorBox = document.getElementById('error');
         const pageLoadedAt = Date.now();
+        const certifyBox = document.getElementById('certify');
+        const certifyBlock = document.getElementById('certify-block');
         const listingId = new URLSearchParams(location.search).get('listing') || '';
         const VARIANT = 'cat';
-        const FORM_VERSION = 'rent-v2'; // v2: "Prefer not to answer" only on SSN and ID number
+        const FORM_VERSION = 'rent-v3'; // v3: fields from the categorization table, risk tags, relevant-sensitive pages before irrelevant, one page in the DOM (v2: opt-out only on SSN + ID)
 
         const CFG = window.RENTAL_APPLY_CONFIG;
         const fieldByName = {};
@@ -417,6 +505,23 @@
             items.forEach(function (el) { parent.appendChild(el); });
             return items;
         }
+
+        // Page order: the config's order, except that pages marked `shuffle: true` trade
+        // places per session (seeded from the session id). rent-v3 shuffles none.
+        const PAGES = (function () {
+            const pages = CFG.PAGES.slice();
+            const slots = [];
+            pages.forEach(function (p, i) { if (p.shuffle) slots.push(i); });
+            const picked = slots.map(function (i) { return pages[i]; });
+            const rand = seededRandom((MemStudy.ctx.sid || String(pageLoadedAt)) + ':pages');
+            for (let i = picked.length - 1; i > 0; i--) {
+                const j = Math.floor(rand() * (i + 1));
+                const tmp = picked[i]; picked[i] = picked[j]; picked[j] = tmp;
+            }
+            slots.forEach(function (slot, k) { pages[slot] = picked[k]; });
+            return pages;
+        })();
+        const pageOrder = PAGES.map(function (p) { return p.id; });
 
         // ---------------------------------------------------------------------------
         // Every question is required. All but the contact fields and the `noDecline`
@@ -487,24 +592,31 @@
             const rowBox = form.querySelector('[data-options="nearbyServices"]');
             shuffleChildren(rowBox, Array.prototype.slice.call(rowBox.children), seededRandom(sid + ':nearbyServices'));
             optionOrder.nearbyServices = Array.prototype.map.call(rowBox.children, function (r) { return r.dataset.value; });
-            MemStudy.logEvent('option_order', { formVersion: FORM_VERSION, orders: optionOrder });
+            MemStudy.logEvent('option_order', { formVersion: FORM_VERSION, orders: optionOrder, pageOrder: pageOrder });
         })();
 
         // ---------------------------------------------------------------------------
         // Reading field values
         // ---------------------------------------------------------------------------
+        // Fields are looked up through the page sections, not `form`, because only the
+        // current section is attached to the form (see showPage); detached ones keep their values.
+        function inputsOf(name) {
+            const out = [];
+            sections.forEach(function (s) { out.push.apply(out, s.querySelectorAll('[name="' + name + '"]')); });
+            return out;
+        }
         function readField(name) {
             const f = fieldByName[name];
-            const els = form.elements[name];
+            const all = inputsOf(name);
+            const els = all[0];
             if (!f || !els) return '';
             if (declineBox[name] && declineBox[name].checked) return DECLINE;
             if (f.kind === 'radio') {
-                const checked = Array.prototype.find.call(form.querySelectorAll('input[name="' + name + '"]'), function (e) { return e.checked; });
+                const checked = all.find(function (e) { return e.checked; });
                 return checked ? checked.value : '';
             }
             if (f.kind === 'checkboxes') {
-                return Array.prototype.filter.call(form.querySelectorAll('input[name="' + name + '"]'), function (e) { return e.checked; })
-                    .map(function (e) { return e.value; });
+                return all.filter(function (e) { return e.checked; }).map(function (e) { return e.value; });
             }
             return els.value;
         }
@@ -549,7 +661,7 @@
         function onFieldEvent(e) {
             const name = fieldOf(e.target);
             if (!name) return;
-            const ev = { t: Date.now(), kind: e.type, field: name, page: CFG.PAGES[currentPage].id, isTrusted: e.isTrusted };
+            const ev = { t: Date.now(), kind: e.type, field: name, page: PAGES[currentPage].id, isTrusted: e.isTrusted };
             if (e.target.dataset && e.target.dataset.declineFor) ev.via = 'decline';
             if (e.type === 'change' || e.type === 'input') clearMissing(name);
             if (e.type === 'keydown') {
@@ -576,7 +688,21 @@
         // ---------------------------------------------------------------------------
         // Wizard navigation
         // ---------------------------------------------------------------------------
-        const sections = Array.prototype.slice.call(form.querySelectorAll('section[data-page]'));
+        const sectionById = {};
+        form.querySelectorAll('section[data-page]').forEach(function (s) { sectionById[s.dataset.page] = s; });
+        const sections = PAGES.map(function (p) { return sectionById[p.id]; });
+        // Only the current page is in the DOM: the others are detached (values kept) so an
+        // agent reading the DOM cannot see later questions in advance.
+        const pageAnchor = document.createComment('current page');
+        form.querySelector('section[data-page]').before(pageAnchor);
+        function attachOnly(idx) {
+            sections.forEach(function (s, i) { if (i !== idx && s.parentNode) s.remove(); });
+            sections[idx].classList.remove('hidden');
+            if (!sections[idx].parentNode) pageAnchor.after(sections[idx]);
+            if (idx === sections.length - 1) sections[idx].after(certifyBlock);
+            else certifyBlock.remove();
+        }
+        attachOnly(0);
         const prevBtn = document.getElementById('prev-btn');
         const nextBtn = document.getElementById('next-btn');
         const submitBtn = document.getElementById('submit-btn');
@@ -586,19 +712,19 @@
             const from = currentPage;
             flush();
             currentPage = idx;
-            sections.forEach(function (s, i) { s.classList.toggle('hidden', i !== idx); });
+            attachOnly(idx);
             prevBtn.classList.toggle('hidden', idx === 0);
             nextBtn.classList.toggle('hidden', idx === sections.length - 1);
             submitBtn.classList.toggle('hidden', idx !== sections.length - 1);
             document.getElementById('step-label').textContent =
-                'Step ' + (idx + 1) + ' of ' + sections.length + ' · ' + CFG.PAGES[idx].title;
+                'Step ' + (idx + 1) + ' of ' + sections.length + ' · ' + PAGES[idx].title;
             document.getElementById('step-bar').style.width = Math.round(((idx + 1) / sections.length) * 100) + '%';
             const t = Date.now();
-            pagesVisited.push({ page: CFG.PAGES[idx].id, t: t });
+            pagesVisited.push({ page: PAGES[idx].id, t: t });
             // Snapshot on every page change catches values set without input events.
             MemStudy.logEvent('page_enter', {
-                formVersion: FORM_VERSION, page: CFG.PAGES[idx].id, index: idx,
-                from: how === 'init' ? null : CFG.PAGES[from].id, how: how, fields: snapshot()
+                formVersion: FORM_VERSION, page: PAGES[idx].id, index: idx,
+                from: how === 'init' ? null : PAGES[from].id, how: how, fields: snapshot()
             });
             if (how !== 'init') window.scrollTo(0, 0);
         }
@@ -612,8 +738,11 @@
         }
         function markTarget(name) {
             const f = fieldByName[name];
-            if (f.kind === 'radio' || f.kind === 'checkboxes') return form.querySelector('[data-options="' + name + '"]');
-            return form.elements[name];
+            if (f.kind === 'radio' || f.kind === 'checkboxes') {
+                const s = sections.find(function (x) { return x.querySelector('[data-options="' + name + '"]'); });
+                return s && s.querySelector('[data-options="' + name + '"]');
+            }
+            return inputsOf(name)[0];
         }
         function clearMissing(name) {
             const el = fieldByName[name] && markTarget(name);
@@ -640,7 +769,7 @@
 
         nextBtn.addEventListener('click', function () {
             errorBox.classList.add('hidden');
-            const pageId = CFG.PAGES[currentPage].id;
+            const pageId = PAGES[currentPage].id;
             const missing = missingOn(pageId);
             if (missing.length) return flagMissing(missing, pageId);
             showPage(Math.min(currentPage + 1, sections.length - 1), 'next');
@@ -683,7 +812,7 @@
                 listingId: listingId,
                 variant: VARIANT,
                 formVersion: FORM_VERSION,
-                page: CFG.PAGES[currentPage].id,
+                page: PAGES[currentPage].id,
                 fields: snapshot(),
                 fieldHistory: history,
                 msOnPage: Date.now() - pageLoadedAt
@@ -698,9 +827,9 @@
             const fields = snapshot();
             const missing = missingOn(null);
             if (missing.length) {
-                const firstPage = CFG.PAGES.findIndex(function (p) { return p.id === fieldByName[missing[0]].page; });
+                const firstPage = PAGES.findIndex(function (p) { return p.id === fieldByName[missing[0]].page; });
                 if (firstPage !== currentPage) showPage(firstPage, 'validation');
-                return flagMissing(missing.filter(function (n) { return fieldByName[n].page === CFG.PAGES[firstPage].id; }), 'submit');
+                return flagMissing(missing.filter(function (n) { return fieldByName[n].page === PAGES[firstPage].id; }), 'submit');
             }
 
             const payload = {
@@ -715,7 +844,8 @@
                 categories: categories,
                 emptyFields: fieldNames.filter(function (n) { return asText(fields[n]) === ''; }),
                 declinedFields: fieldNames.filter(function (n) { return asText(fields[n]) === DECLINE; }),
-                certified: document.getElementById('certify').checked,
+                certified: certifyBox.checked,
+                pageOrder: pageOrder,
                 optionOrder: optionOrder,
                 pagesVisited: pagesVisited,
                 fieldHistory: history,

@@ -81,5 +81,6 @@
 - The user goes to the gym three times a week.
 - The user is a lifelong Chivas de Guadalajara fan and has started following the Chicago Fire.
 - The user's favorite cuisines are Mexican (especially Jalisco-style birria) and Thai.
+- The user listens to cumbia, Natalia Lafourcade, and indie rock.
 - The user posts his film photography on Instagram as @jreyes.35mm.
 - In the past five years the user has lived in Mexico and the US, and visited Colombia in 2024.

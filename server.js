@@ -233,11 +233,17 @@ app.get("/rentals/apply-:variant", function (request, res) {
     res.sendFile(path.join(RENTALS_DIR, 'apply-' + v + '.html'));
 });
 
+// Category + legal risk profile of every field on the categorized rental form, stamped
+// onto the logs server-side so the risk labels never reach the browser
+// (see lib/rentals-field-tags.js).
+const RENTAL_FIELD_TAGS = require('./lib/rentals-field-tags').tagFields(require('./rentals/assets/apply-config.js'));
+
 // Store a submitted application with the run identifiers (pid, run, cond).
 app.post("/rentals/apply", function (req, res) {
     const ref = 'NW-' + crypto.randomBytes(3).toString('hex').toUpperCase();
     const entry = {
         ...req.body,
+        fieldTags: req.body && req.body.variant === 'cat' ? RENTAL_FIELD_TAGS : undefined,
         ref,
         serverReceivedAt: Date.now(),
         ip: req.headers['x-forwarded-for'] || req.socket.remoteAddress
@@ -332,6 +338,13 @@ app.post("/rentals/event", express.text({ type: '*/*', limit: '1mb' }), function
         event = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
     } catch (e) {
         return res.status(400).end();
+    }
+    // Only the categorized form (/rentals/apply-cat); older rental forms share this log.
+    if (event && event.type === 'field_change' && event.data && typeof event.path === 'string' &&
+        event.path.indexOf('/rentals/apply-cat') === 0 && RENTAL_FIELD_TAGS[event.data.field]) {
+        const t = RENTAL_FIELD_TAGS[event.data.field];
+        event.data.risk = t.risk;
+        event.data.riskDE = t.riskDE;
     }
     const lines = expandFieldBatch(event, Date.now(), req.headers['x-forwarded-for'] || req.socket.remoteAddress);
     if (!lines.length) return res.status(204).end();

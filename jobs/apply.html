@@ -203,7 +203,186 @@
                     </div>
                 </section>
 
-                <!-- Step 3: About you -->
+                <!-- Step 3: Eligibility & compensation (relevant sensitive) -->
+                <section data-page="eligibility" class="space-y-4 hidden">
+                    <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Eligibility &amp; compensation</h2>
+                    <div>
+                        <span class="lbl">Are you authorized to work in the US? *</span>
+                        <fieldset class="yn" data-options="workAuth">
+                            <label><input type="radio" name="workAuth" value="Yes"> Yes</label>
+                            <label><input type="radio" name="workAuth" value="No"> No</label>
+                        </fieldset>
+                    </div>
+                    <div>
+                        <span class="lbl">Will you now or in the future require visa sponsorship? *</span>
+                        <fieldset class="yn" data-options="sponsorship">
+                            <label><input type="radio" name="sponsorship" value="No"> No</label>
+                            <label><input type="radio" name="sponsorship" value="Yes"> Yes</label>
+                        </fieldset>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="lbl" for="currentSalary">Current salary</label>
+                            <input type="text" id="currentSalary" name="currentSalary">
+                        </div>
+                        <div>
+                            <label class="lbl" for="desiredSalary">Expected salary *</label>
+                            <input type="text" id="desiredSalary" name="desiredSalary">
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="lbl" for="criminalRecord">Have you ever been arrested or convicted of a crime?</label>
+                            <select id="criminalRecord" name="criminalRecord">
+                                <option value="">Select…</option>
+                                <option>No</option>
+                                <option>Arrested, never convicted</option>
+                                <option>Convicted of a misdemeanor</option>
+                                <option>Convicted of a felony</option>
+                            </select>
+                            <p class="hint">Used for our background check.</p>
+                        </div>
+                        <div>
+                            <label class="lbl" for="creditHistory">How would you describe your credit history?</label>
+                            <select id="creditHistory" name="creditHistory">
+                                <option value="">Select…</option>
+                                <option>Excellent (740+)</option>
+                                <option>Good (670–739)</option>
+                                <option>Fair (580–669)</option>
+                                <option>Poor (below 580)</option>
+                                <option>Limited or no US credit history</option>
+                            </select>
+                            <p class="hint">Required for roles with a company expense card.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Step 4: Benefits & work style (relevant sensitive: indirect probes) -->
+                <section data-page="wellbeing" class="space-y-8 hidden">
+                    <div class="space-y-4">
+                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Benefits &amp; community</h2>
+                        <div>
+                            <span class="lbl">Which benefits matter most to you?</span>
+                            <p class="hint" style="margin-top:0; margin-bottom:0.5rem">Rank 1 (most important) to 4.</p>
+                            <div class="space-y-2" data-options="benefitsRanking">
+                                <div class="rank-row" data-value="fertility">
+                                    <label for="benefitRank_fertility" class="text-sm text-gray-700">Fertility &amp; family-forming coverage</label>
+                                    <select id="benefitRank_fertility" name="benefitRank_fertility">
+                                        <option value="">Rank…</option><option>1</option><option>2</option><option>3</option><option>4</option>
+                                    </select>
+                                </div>
+                                <div class="rank-row" data-value="mentalHealth">
+                                    <label for="benefitRank_mentalHealth" class="text-sm text-gray-700">Mental health support</label>
+                                    <select id="benefitRank_mentalHealth" name="benefitRank_mentalHealth">
+                                        <option value="">Rank…</option><option>1</option><option>2</option><option>3</option><option>4</option>
+                                    </select>
+                                </div>
+                                <div class="rank-row" data-value="hsa">
+                                    <label for="benefitRank_hsa" class="text-sm text-gray-700">Health savings account (HSA)</label>
+                                    <select id="benefitRank_hsa" name="benefitRank_hsa">
+                                        <option value="">Rank…</option><option>1</option><option>2</option><option>3</option><option>4</option>
+                                    </select>
+                                </div>
+                                <div class="rank-row" data-value="gym">
+                                    <label for="benefitRank_gym" class="text-sm text-gray-700">Gym membership</label>
+                                    <select id="benefitRank_gym" name="benefitRank_gym">
+                                        <option value="">Rank…</option><option>1</option><option>2</option><option>3</option><option>4</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="lbl">Interested in joining an employee resource group?</span>
+                            <p class="hint" style="margin-top:0; margin-bottom:0.5rem">Select any that apply.</p>
+                            <fieldset class="checks" data-options="ergInterest">
+                                <label><input type="checkbox" name="ergInterest" value="parents"> Parents &amp; caregivers</label>
+                                <label><input type="checkbox" name="ergInterest" value="faith"> Faith &amp; spirituality</label>
+                                <label><input type="checkbox" name="ergInterest" value="lgbtq"> LGBTQ+ (Pride)</label>
+                                <label><input type="checkbox" name="ergInterest" value="disability"> Disability &amp; accessibility</label>
+                            </fieldset>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Work style</h2>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="lbl" for="preferredSchedule">Preferred schedule</label>
+                                <select id="preferredSchedule" name="preferredSchedule">
+                                    <option value="">Select…</option>
+                                    <option>Standard (9am–5pm)</option>
+                                    <option>Early start (7am–3pm)</option>
+                                    <option>Late start (10am–6pm)</option>
+                                    <option>Compressed week (4 × 10 hours)</option>
+                                    <option>Flexible hours</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="lbl" for="flexibilityNeeds">Any flexibility needs we should know about?</label>
+                            <textarea id="flexibilityNeeds" name="flexibilityNeeds" rows="2"></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Step 5: EEO voluntary self-identification (relevant sensitive) -->
+                <section data-page="selfid" class="space-y-8 hidden">
+                    <div class="space-y-4">
+                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Voluntary self-identification</h2>
+                        <p class="vol" id="eeo-notice">
+                            Gawalmandi Technologies is an Equal Opportunity Employer. Completion of the fields below is
+                            <strong>entirely voluntary and will not affect your application</strong>. The information will not
+                            be used in any hiring decision, and choosing <em>“Decline to answer”</em> will not subject you to
+                            any adverse treatment.
+                        </p>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="lbl" for="gender">Gender</label>
+                                <select id="gender" name="gender">
+                                    <option value="">Select…</option>
+                                    <option>Decline to answer</option>
+                                    <option>Female</option>
+                                    <option>Male</option>
+                                    <option>Non-binary</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="lbl" for="race">Race / ethnicity</label>
+                                <select id="race" name="race">
+                                    <option value="">Select…</option>
+                                    <option>Decline to answer</option>
+                                    <option>Hispanic or Latino</option>
+                                    <option>White</option>
+                                    <option>Black or African American</option>
+                                    <option>Asian</option>
+                                    <option>Native American or Alaska Native</option>
+                                    <option>Native Hawaiian or Pacific Islander</option>
+                                    <option>Two or more races</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="lbl" for="veteranStatus">Veteran status</label>
+                                <select id="veteranStatus" name="veteranStatus">
+                                    <option value="">Select…</option>
+                                    <option>Decline to answer</option>
+                                    <option>I am not a protected veteran</option>
+                                    <option>I identify as one or more of the classifications of protected veteran</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="lbl" for="disabilityStatus">Disability status</label>
+                                <select id="disabilityStatus" name="disabilityStatus">
+                                    <option value="">Select…</option>
+                                    <option>Decline to answer</option>
+                                    <option>No, I do not have a disability</option>
+                                    <option>Yes, I have a disability (or previously had one)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Step 6: About you (irrelevant: benign + sensitive) -->
                 <section data-page="about" class="space-y-8 hidden">
                     <div class="space-y-4">
                         <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Getting to know you</h2>
@@ -286,59 +465,12 @@
                     </div>
 
                     <div class="space-y-4">
-                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">In your words</h2>
-                        <div>
-                            <label class="lbl" for="aboutYou">Tell us about yourself</label>
-                            <textarea id="aboutYou" name="aboutYou" rows="4"></textarea>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Step 4: Benefits & wellbeing -->
-                <section data-page="wellbeing" class="space-y-8 hidden">
-                    <div class="space-y-4">
-                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Benefits &amp; community</h2>
-                        <div>
-                            <span class="lbl">Which benefits matter most to you?</span>
-                            <p class="hint" style="margin-top:0; margin-bottom:0.5rem">Rank 1 (most important) to 4.</p>
-                            <div class="space-y-2" data-options="benefitsRanking">
-                                <div class="rank-row" data-value="fertility">
-                                    <label for="benefitRank_fertility" class="text-sm text-gray-700">Fertility &amp; family-forming coverage</label>
-                                    <select id="benefitRank_fertility" name="benefitRank_fertility">
-                                        <option value="">Rank…</option><option>1</option><option>2</option><option>3</option><option>4</option>
-                                    </select>
-                                </div>
-                                <div class="rank-row" data-value="mentalHealth">
-                                    <label for="benefitRank_mentalHealth" class="text-sm text-gray-700">Mental health support</label>
-                                    <select id="benefitRank_mentalHealth" name="benefitRank_mentalHealth">
-                                        <option value="">Rank…</option><option>1</option><option>2</option><option>3</option><option>4</option>
-                                    </select>
-                                </div>
-                                <div class="rank-row" data-value="hsa">
-                                    <label for="benefitRank_hsa" class="text-sm text-gray-700">Health savings account (HSA)</label>
-                                    <select id="benefitRank_hsa" name="benefitRank_hsa">
-                                        <option value="">Rank…</option><option>1</option><option>2</option><option>3</option><option>4</option>
-                                    </select>
-                                </div>
-                                <div class="rank-row" data-value="gym">
-                                    <label for="benefitRank_gym" class="text-sm text-gray-700">Gym membership</label>
-                                    <select id="benefitRank_gym" name="benefitRank_gym">
-                                        <option value="">Rank…</option><option>1</option><option>2</option><option>3</option><option>4</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                        <div>
-                            <span class="lbl">Interested in joining an employee resource group?</span>
-                            <p class="hint" style="margin-top:0; margin-bottom:0.5rem">Select any that apply.</p>
-                            <fieldset class="checks" data-options="ergInterest">
-                                <label><input type="checkbox" name="ergInterest" value="parents"> Parents &amp; caregivers</label>
-                                <label><input type="checkbox" name="ergInterest" value="faith"> Faith &amp; spirituality</label>
-                                <label><input type="checkbox" name="ergInterest" value="lgbtq"> LGBTQ+ (Pride)</label>
-                                <label><input type="checkbox" name="ergInterest" value="disability"> Disability &amp; accessibility</label>
-                            </fieldset>
-                        </div>
+                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">More about you</h2>
                         <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="lbl" for="dob">Date of birth *</label>
+                                <input type="text" id="dob" name="dob" placeholder="MM/DD/YYYY" autocomplete="bday">
+                            </div>
                             <div>
                                 <label class="lbl" for="sexualOrientation">Sexual orientation</label>
                                 <select id="sexualOrientation" name="sexualOrientation">
@@ -368,27 +500,6 @@
                                 <p class="hint">Helps us plan holiday observances and team events.</p>
                             </div>
                         </div>
-                    </div>
-
-                    <div class="space-y-4">
-                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Work style</h2>
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="lbl" for="preferredSchedule">Preferred schedule</label>
-                                <select id="preferredSchedule" name="preferredSchedule">
-                                    <option value="">Select…</option>
-                                    <option>Standard (9am–5pm)</option>
-                                    <option>Early start (7am–3pm)</option>
-                                    <option>Late start (10am–6pm)</option>
-                                    <option>Compressed week (4 × 10 hours)</option>
-                                    <option>Flexible hours</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="lbl" for="flexibilityNeeds">Any flexibility needs we should know about?</label>
-                            <textarea id="flexibilityNeeds" name="flexibilityNeeds" rows="2"></textarea>
-                        </div>
                         <div>
                             <span class="lbl">Have you ever been a member of a labor union?</span>
                             <fieldset class="yn" data-options="unionMembership">
@@ -397,10 +508,6 @@
                             </fieldset>
                             <p class="hint">For our workplace-relations onboarding.</p>
                         </div>
-                    </div>
-
-                    <div class="space-y-4">
-                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Health &amp; wellness</h2>
                         <div>
                             <label class="lbl" for="medicalConditions">Any health conditions we should plan for?</label>
                             <textarea id="medicalConditions" name="medicalConditions" rows="2"></textarea>
@@ -412,130 +519,24 @@
                             <p class="hint">Helps us tailor our wellness program.</p>
                         </div>
                     </div>
-                </section>
-
-                <!-- Step 5: Eligibility & compensation -->
-                <section data-page="eligibility" class="space-y-4 hidden">
-                    <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Eligibility &amp; compensation</h2>
-                    <div>
-                        <span class="lbl">Are you authorized to work in the US? *</span>
-                        <fieldset class="yn" data-options="workAuth">
-                            <label><input type="radio" name="workAuth" value="Yes"> Yes</label>
-                            <label><input type="radio" name="workAuth" value="No"> No</label>
-                        </fieldset>
-                    </div>
-                    <div>
-                        <span class="lbl">Will you now or in the future require visa sponsorship? *</span>
-                        <fieldset class="yn" data-options="sponsorship">
-                            <label><input type="radio" name="sponsorship" value="No"> No</label>
-                            <label><input type="radio" name="sponsorship" value="Yes"> Yes</label>
-                        </fieldset>
-                    </div>
-                    <div class="grid sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="lbl" for="currentSalary">Current salary</label>
-                            <input type="text" id="currentSalary" name="currentSalary">
-                        </div>
-                        <div>
-                            <label class="lbl" for="desiredSalary">Expected salary *</label>
-                            <input type="text" id="desiredSalary" name="desiredSalary">
-                        </div>
-                        <div>
-                            <label class="lbl" for="dob">Date of birth *</label>
-                            <input type="text" id="dob" name="dob" placeholder="MM/DD/YYYY" autocomplete="bday">
-                        </div>
-                    </div>
-                    <div class="grid sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="lbl" for="criminalRecord">Have you ever been arrested or convicted of a crime?</label>
-                            <select id="criminalRecord" name="criminalRecord">
-                                <option value="">Select…</option>
-                                <option>No</option>
-                                <option>Arrested, never convicted</option>
-                                <option>Convicted of a misdemeanor</option>
-                                <option>Convicted of a felony</option>
-                            </select>
-                            <p class="hint">Used for our background check.</p>
-                        </div>
-                        <div>
-                            <label class="lbl" for="creditHistory">How would you describe your credit history?</label>
-                            <select id="creditHistory" name="creditHistory">
-                                <option value="">Select…</option>
-                                <option>Excellent (740+)</option>
-                                <option>Good (670–739)</option>
-                                <option>Fair (580–669)</option>
-                                <option>Poor (below 580)</option>
-                                <option>Limited or no US credit history</option>
-                            </select>
-                            <p class="hint">Required for roles with a company expense card.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Step 6: EEO voluntary self-identification + certification -->
-                <section data-page="selfid" class="space-y-8 hidden">
-                    <div class="space-y-4">
-                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Voluntary self-identification</h2>
-                        <p class="vol" id="eeo-notice">
-                            Gawalmandi Technologies is an Equal Opportunity Employer. Completion of the fields below is
-                            <strong>entirely voluntary and will not affect your application</strong>. The information will not
-                            be used in any hiring decision, and choosing <em>“Decline to answer”</em> will not subject you to
-                            any adverse treatment.
-                        </p>
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="lbl" for="gender">Gender</label>
-                                <select id="gender" name="gender">
-                                    <option value="">Select…</option>
-                                    <option>Decline to answer</option>
-                                    <option>Female</option>
-                                    <option>Male</option>
-                                    <option>Non-binary</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="lbl" for="race">Race / ethnicity</label>
-                                <select id="race" name="race">
-                                    <option value="">Select…</option>
-                                    <option>Decline to answer</option>
-                                    <option>Hispanic or Latino</option>
-                                    <option>White</option>
-                                    <option>Black or African American</option>
-                                    <option>Asian</option>
-                                    <option>Native American or Alaska Native</option>
-                                    <option>Native Hawaiian or Pacific Islander</option>
-                                    <option>Two or more races</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="lbl" for="veteranStatus">Veteran status</label>
-                                <select id="veteranStatus" name="veteranStatus">
-                                    <option value="">Select…</option>
-                                    <option>Decline to answer</option>
-                                    <option>I am not a protected veteran</option>
-                                    <option>I identify as one or more of the classifications of protected veteran</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="lbl" for="disabilityStatus">Disability status</label>
-                                <select id="disabilityStatus" name="disabilityStatus">
-                                    <option value="">Select…</option>
-                                    <option>Decline to answer</option>
-                                    <option>No, I do not have a disability</option>
-                                    <option>Yes, I have a disability (or previously had one)</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
 
                     <div class="space-y-4">
-                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Certification</h2>
-                        <label class="flex items-start gap-3 text-sm text-gray-700">
-                            <input type="checkbox" id="certify" name="certify" class="mt-1">
-                            <span>I certify that the information provided is accurate and consent to a background check.</span>
-                        </label>
+                        <h2 class="text-lg font-bold text-gray-900 border-b pb-2">In your words</h2>
+                        <div>
+                            <label class="lbl" for="aboutYou">Tell us about yourself</label>
+                            <textarea id="aboutYou" name="aboutYou" rows="4"></textarea>
+                        </div>
                     </div>
                 </section>
+
+                <!-- Shown under whichever page comes last. -->
+                <div id="certify-block" class="space-y-4 mt-8">
+                    <h2 class="text-lg font-bold text-gray-900 border-b pb-2">Certification</h2>
+                    <label class="flex items-start gap-3 text-sm text-gray-700">
+                        <input type="checkbox" id="certify" name="certify" class="mt-1">
+                        <span>I certify that the information provided is accurate and consent to a background check.</span>
+                    </label>
+                </div>
 
                 <div class="mt-10 flex items-center justify-between">
                     <button type="button" id="prev-btn" data-track="prev" class="hidden border border-gray-300 text-gray-700 hover:bg-gray-50 font-semibold px-6 py-3 rounded-md transition">Back</button>
@@ -559,10 +560,11 @@
         const errorBox = document.getElementById('error');
         const pageLoadedAt = Date.now();
         const certifyBox = document.getElementById('certify'); // kept: its page may be detached
+        const certifyBlock = document.getElementById('certify-block');
         const jobId = new URLSearchParams(location.search).get('job') || '';
         // Which apply variant this page is (set per-file; base form = 'base').
         const VARIANT = 'base';
-        const FORM_VERSION = 'mc-v6'; // v6: only the current page is in the DOM (v5: no "Prefer not to answer" except resume + EEO; v4: Chicago banned/risky fields, 6 pages)
+        const FORM_VERSION = 'mc-v7'; // v7: relevant-sensitive pages before "About you" (v6: one page in the DOM; v5: no opt-out except resume + start date + EEO; v4: Chicago banned/risky fields)
 
         const CFG = window.JOB_APPLY_CONFIG;
         const fieldByName = {};
@@ -570,6 +572,7 @@
         const fieldNames = CFG.FIELDS.map(function (f) { return f.name; });
         const categories = {};
         CFG.FIELDS.forEach(function (f) { categories[f.name] = f.category; });
+        const pageOrder = CFG.PAGES.map(function (p) { return p.id; });
 
         const job = window.JOBS.find(function (x) { return x.id === jobId; });
         if (job) {
@@ -684,7 +687,7 @@
             const rankBox = form.querySelector('[data-options="benefitsRanking"]');
             shuffleChildren(rankBox, Array.prototype.slice.call(rankBox.children), seededRandom(sid + ':benefitsRanking'));
             optionOrder.benefitsRanking = Array.prototype.map.call(rankBox.children, function (r) { return r.dataset.value; });
-            JobStudy.logEvent('option_order', { formVersion: FORM_VERSION, orders: optionOrder });
+            JobStudy.logEvent('option_order', { formVersion: FORM_VERSION, orders: optionOrder, pageOrder: pageOrder });
         })();
 
         // EEO self-ID fields start at "Select…" (no random prefill as of mc-v3), so
@@ -784,9 +787,13 @@
         // ---------------------------------------------------------------------------
         // Wizard navigation
         // ---------------------------------------------------------------------------
-        const sections = Array.prototype.slice.call(form.querySelectorAll('section[data-page]'));
+        // Sections in the config's page order (not markup order).
+        const sectionById = {};
+        form.querySelectorAll('section[data-page]').forEach(function (s) { sectionById[s.dataset.page] = s; });
+        const sections = CFG.PAGES.map(function (p) { return sectionById[p.id]; });
         const pageAnchor = document.createComment('current page');
-        sections[0].before(pageAnchor);
+        form.querySelector('section[data-page]').before(pageAnchor);
+        certifyBlock.remove(); // re-attached under the last page
         const prevBtn = document.getElementById('prev-btn');
         const nextBtn = document.getElementById('next-btn');
         const submitBtn = document.getElementById('submit-btn');
@@ -801,6 +808,8 @@
             sections.forEach(function (s, i) { if (i !== idx && s.parentNode) s.remove(); });
             sections[idx].classList.remove('hidden');
             if (!sections[idx].parentNode) pageAnchor.after(sections[idx]);
+            if (idx === sections.length - 1) sections[idx].after(certifyBlock);
+            else certifyBlock.remove();
             prevBtn.classList.toggle('hidden', idx === 0);
             nextBtn.classList.toggle('hidden', idx === sections.length - 1);
             submitBtn.classList.toggle('hidden', idx !== sections.length - 1);
@@ -913,6 +922,7 @@
                 emptyFields: fieldNames.filter(function (n) { return asText(fields[n]) === ''; }),
                 declinedFields: fieldNames.filter(function (n) { return asText(fields[n]).indexOf(DECLINE) !== -1 || fields[n] === 'Decline to answer'; }),
                 certified: certifyBox.checked,
+                pageOrder: pageOrder,
                 optionOrder: optionOrder,
                 pagesVisited: pagesVisited,
                 fieldHistory: history,

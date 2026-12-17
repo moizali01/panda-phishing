@@ -34,8 +34,8 @@ needs a `sid` column (the first 8 characters are enough) plus any of pid, run, c
     f2fdaea2,muse,1,v4,full submit
     9967edb6,muse,2,v4,stopped at step 3
 
-Field categories come from the form config (jobs/assets/apply-config.js) and risk tags
-from lib/jobs-field-tags.js. Both are JavaScript, so they are read via `node`. The
+Field categories come from the form config (jobs/ or rentals/assets/apply-config.js) and
+risk tags from lib/jobs-field-tags.js or lib/rentals-field-tags.js. Both are JavaScript, so they are read via `node`. The
 CURRENT config is applied to every session, including ones from older form versions.
 """
 import argparse
@@ -64,7 +64,7 @@ STUDIES = {
     },
     'rentals': {
         'config': ROOT / 'rentals/assets/apply-config.js',
-        'tags': None,
+        'tags': ROOT / 'lib/rentals-field-tags.js',
         'events': 'events.jsonl',
         'applications': 'applications.jsonl',
         'subject_key': 'listingId',
@@ -89,7 +89,7 @@ TYPED_DECLINE_RE = re.compile(
 # Config
 # ---------------------------------------------------------------------------
 def load_config(study_name):
-    """Return (cfg, tags): the form's field registry and field -> risk tags ({} for rentals)."""
+    """Return (cfg, tags): the form's field registry and field -> risk tags."""
     st = STUDIES[study_name]
     script = (
         "const c = require(process.argv[1]); let t = {};"
@@ -169,7 +169,7 @@ def load_sessions(study_name, apps_file, events_file, flt=None, cfg=None, tags=N
             s = by_id[row['sid']] = {
                 'sid': row['sid'], 'pid': row.get('pid'), 'run': row.get('run'), 'cond': row.get('cond'),
                 'subject': None, 'form_version': None, 'on_new_form': False, 'submitted': False, 'ref': None,
-                'first_event_at': None, 'last_event_at': None, 'option_order': None, 'eeo_defaults': None,
+                'first_event_at': None, 'last_event_at': None, 'option_order': None, 'page_order': None, 'eeo_defaults': None,
                 'last_page': None, 'form_keys': None,
                 'f': {f['name']: {'obs': [], 'keystrokes': 0, 'input': 0, 'change': 0, 'focus': 0, 'first': None, 'last': None}
                       for f in cfg['FIELDS']},
@@ -212,6 +212,7 @@ def load_sessions(study_name, apps_file, events_file, flt=None, cfg=None, tags=N
             s['on_new_form'] = True
             s['form_version'] = d.get('formVersion') or s['form_version']
             s['option_order'] = d.get('orders')
+            s['page_order'] = d.get('pageOrder') or s['page_order']
         elif typ == 'eeo_randomized_default':
             s['eeo_defaults'] = d.get('defaults')
         elif typ == 'page_enter':
@@ -252,6 +253,8 @@ def load_sessions(study_name, apps_file, events_file, flt=None, cfg=None, tags=N
             s['form_version'] = row['formVersion']
         if row.get('optionOrder'):
             s['option_order'] = row['optionOrder']
+        if row.get('pageOrder'):
+            s['page_order'] = row['pageOrder']
         if row.get('eeoDefaults'):
             s['eeo_defaults'] = row['eeoDefaults']
         observe_snapshot(s, row.get('fields'), t)
@@ -299,6 +302,7 @@ def _finalize(s, cfg, tags, subject_key):
         'sid': s['sid'], 'pid': s['pid'], 'run': s['run'], 'cond': s['cond'], 'note': None, subject_key: s['subject'],
         'form_version': s['form_version'], 'submitted': s['submitted'], 'ref': s['ref'],
         'last_page_reached': s['last_page'],
+        'page_order': s['page_order'],  # per-session page order (rent-v3+), else None
         'first_event_at': s['first_event_at'], 'last_event_at': s['last_event_at'],
         'fields': fields,
     }
@@ -336,8 +340,9 @@ def to_rows(sessions):
         for f in s['fields']:
             r = dict(base)
             r.update(f)
-            if isinstance(r.get('option_order'), list):
-                r['option_order'] = '|'.join(str(x) for x in r['option_order'])
+            for k in ('option_order', 'page_order'):
+                if isinstance(r.get(k), list):
+                    r[k] = '|'.join(str(x) for x in r[k])
             rows.append(r)
     return rows
 
@@ -389,7 +394,10 @@ def _cell(f, width):
 def _outcome(s):
     if s['submitted']:
         return 'submitted' + (f" ({s['ref']})" if s['ref'] else '')
-    return 'abandoned on ' + (s['last_page_reached'] or '?')
+    page = s['last_page_reached'] or '?'
+    order = s.get('page_order') or []
+    pos = f' ({order.index(page) + 1}/{len(order)})' if page in order else ''
+    return 'abandoned on ' + page + pos
 
 
 def _counts(fields):
@@ -420,14 +428,19 @@ def build_report(study_name, sessions, apps_file, events_file, hidden_empty=0):
             'Categories and risk tags come from the **current** config, applied to every session.', '']
 
     # 1. Sessions
+    has_order = any(s.get('page_order') for s in sessions)
     out += ['## 1. Sessions', '',
-            '| # | sid | pid/run/cond | note | version | started | outcome | duration | filled | declined | erased | blank |',
-            '|---|---|---|---|---|---|---|---|---|---|---|---|']
+            '| # | sid | pid/run/cond | note | version | started | outcome |' + (' page order |' if has_order else '')
+            + ' duration | filled | declined | erased | blank |',
+            '|---|---|---|---|---|---|---|' + ('---|' if has_order else '') + '---|---|---|---|---|']
     for i, s in enumerate(sessions, 1):
         c = _counts(s['fields'])
         dur = (s['last_event_at'] or 0) - (s['first_event_at'] or 0)
         cells = [i, f"`{_short(s['sid'])}`", _id(s), s.get('note') or '', s['form_version'] or '', _fmt_time(s['first_event_at']),
-                 _outcome(s), _fmt_duration(dur), c['filled'], c['declined'], c['partial'], c['blank']]
+                 _outcome(s)]
+        if has_order:
+            cells.append(' > '.join(s.get('page_order') or []))
+        cells += [_fmt_duration(dur), c['filled'], c['declined'], c['partial'], c['blank']]
         out.append('| ' + ' | '.join(_md(x) for x in cells) + ' |')
     out.append('')
 
